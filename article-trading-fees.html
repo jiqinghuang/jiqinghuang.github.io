@@ -1,94 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="You Trade. Someone Is Counting. | JQ" data-title-cn="你交易，有人在数钱 | JQ">
+<html lang="en" data-title-en="You Trade. Someone Is Counting. | Jiqing Huang (JQ)" data-title-cn="你交易，有人在数钱 | 黄汲清（JQ）">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You Trade. Someone Is Counting. | JQ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>You Trade. Someone Is Counting. | Jiqing Huang (JQ)</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/article.css">
   <meta name="description" content="Trading fees: the quietest killer in your portfolio | 你交易，有人在数钱">
+  <meta name="author" content="Jiqing Huang">
+  <meta property="article:published_time" content="2026-05-17">
   <link rel="canonical" href="https://jiqinghuang.github.io/article-trading-fees.html">
+  <link rel="alternate" type="application/rss+xml" title="JQ — Trading Journal" href="https://jiqinghuang.github.io/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JQ">
-  <meta property="og:title" content="你交易，有人在数钱 | JQ">
+  <meta property="og:title" content="你交易，有人在数钱 | Jiqing Huang (JQ)">
   <meta property="og:description" content="Trading fees: the quietest killer in your portfolio | 你交易，有人在数钱">
   <meta property="og:url" content="https://jiqinghuang.github.io/article-trading-fees.html">
-  <meta property="og:image" content="https://jiqinghuang.github.io/favicon.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="你交易，有人在数钱 | JQ">
+  <meta property="og:image" content="https://jiqinghuang.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="你交易，有人在数钱 | Jiqing Huang (JQ)">
   <meta name="twitter:description" content="Trading fees: the quietest killer in your portfolio | 你交易，有人在数钱">
-  <style>
-    .article-body { max-width: 720px; margin: 0 auto; }
-    .article-body h2 {
-      font-size: 1.15rem;
-      color: var(--text-bright);
-      margin: 48px 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-      font-weight: 600;
-    }
-    .article-body p {
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 2;
-      margin-bottom: 16px;
-    }
-    .article-body strong { color: var(--text-bright); }
-    .article-body .math-block {
-      font-family: var(--font-mono);
-      background: var(--bg-alt);
-      border-left: 3px solid var(--green);
-      padding: 12px 16px;
-      margin: 20px 0;
-      font-size: 0.88rem;
-      color: var(--text-bright);
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .article-body table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.88rem;
-    }
-    .article-body th, .article-body td {
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      text-align: left;
-    }
-    .article-body th {
-      background: var(--bg-alt);
-      font-weight: 600;
-      color: var(--text-bright);
-    }
-    .article-body td { color: var(--text); }
-    .article-body .closing {
-      margin-top: 48px;
-      padding: 24px;
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      border-left: 3px solid var(--amber);
-    }
-    .article-body .closing p { color: var(--text-bright); font-weight: 500; }
-    .article-info {
-      text-align: center;
-      margin-bottom: 48px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .article-info .meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--green);
-      margin-bottom: 12px;
-    }
-    .article-info h1 {
-      font-size: 1.8rem;
-      color: var(--text-bright);
-      line-height: 1.4;
-    }
-  </style>
+  <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/og-image.png">
 </head>
 <body>
   <nav class="navbar">
@@ -113,10 +47,12 @@
   <section class="section" style="padding-top:120px">
     <div class="container article-body">
 
+      <p class="article-back"><a href="investment.html">← <span data-lang="cn">返回投资专栏</span><span data-lang="en">Back to Trading Journal</span></a></p>
+
       <!-- Chinese Version -->
       <div data-lang="cn">
         <div class="article-info">
-          <div class="meta">2026.05.17 &nbsp;·&nbsp; JQ</div>
+          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;·&nbsp; JQ &nbsp;·&nbsp; 阅读约 5 分钟</div>
           <h1>你交易，有人在数钱</h1>
         </div>
 
@@ -180,7 +116,7 @@
       <!-- English Version -->
       <div data-lang="en">
         <div class="article-info">
-          <div class="meta">2026.05.17 &nbsp;&middot;&nbsp; JQ</div>
+          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;&middot;&nbsp; JQ &nbsp;&middot;&nbsp; 5 min read</div>
           <h1>You Trade. Someone Is Counting.</h1>
         </div>
 
@@ -241,6 +177,10 @@
         </div>
       </div>
 
+
+      <nav class="article-nav" aria-label="Article navigation">
+        <a class="article-nav-next" rel="next" href="article-wolves-butcher.html"><span data-lang="cn">下一篇：狼与屠夫：同一场博弈的两种误判</span><span data-lang="en">Next: The Butcher and the Wolves: Two Misjudgments in One Game</span> →</a>
+      </nav>
     </div>
   </section>
 
@@ -256,7 +196,6 @@
         <button type="button" class="contact-reveal-btn" id="contact-open">
           <span data-lang="cn">联系我</span><span data-lang="en">Contact</span>
         </button>
-      </div>
       </div>
       <p class="footer-copy">&copy; 2026 JQ</p>
     </div>

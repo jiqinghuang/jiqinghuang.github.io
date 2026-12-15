@@ -1,3 +1,6 @@
+// Tell CSS that JS is available (fade-in takes opacity:0 only under html.js)
+document.documentElement.classList.add('js');
+
 // ===== i18n Language Engine =====
 const I18N = {
   _safeGet(key) {
@@ -204,10 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.createElement('div');
     overlay.className = 'cg-overlay';
     overlay.innerHTML = `
-      <div class="cg-modal" role="dialog" aria-modal="true">
+      <div class="cg-modal" role="dialog" aria-modal="true" aria-labelledby="cg-title">
         <button class="cg-close" type="button" aria-label="Close">&times;</button>
         <div class="cg-body">
-          <p class="cg-eyebrow"><span data-lang="cn">证明你是同行</span><span data-lang="en">Prove you're a peer</span></p>
+          <p class="cg-eyebrow" id="cg-title"><span data-lang="cn">证明你是同行</span><span data-lang="en">Prove you're a peer</span></p>
           <div class="cg-formula">
             <span class="cg-pow">
               <span class="cg-paren">&#40;</span>
@@ -223,7 +226,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="text" class="cg-input" placeholder="?" autocomplete="off">
             <button type="button" class="cg-go">&rarr;</button>
           </div>
-          <div class="cg-result" hidden></div>
+          <p class="cg-hint"><span data-lang="cn">输入 π 或数值，例如 3.1416</span><span data-lang="en">Type π or a number, e.g. 3.1416</span></p>
+          <div class="cg-result" aria-live="polite" hidden></div>
         </div>
       </div>`;
     document.body.appendChild(overlay);
@@ -235,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = overlay.querySelector('.cg-row');
     const formula = overlay.querySelector('.cg-formula');
     const eyebrow = overlay.querySelector('.cg-eyebrow');
+    const hint = overlay.querySelector('.cg-hint');
 
     const open = () => { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => input.focus(), 50); };
     const close = () => { overlay.classList.remove('open'); document.body.style.overflow = ''; if (document.contains(openBtn)) openBtn.focus(); };
@@ -242,6 +247,15 @@ document.addEventListener('DOMContentLoaded', () => {
     closeBtn.addEventListener('click', close);
     overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    // Trap Tab focus inside the dialog while it is open.
+    overlay.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const items = Array.from(overlay.querySelectorAll('button, input')).filter(el => !el.disabled && !el.hidden && el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     const normalize = s => s.toLowerCase().replace(/\s+/g, '')
       .replace(/√/g, 'sqrt').replace(/π/g, 'pi')
@@ -279,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formula.classList.add('cg-solved');
         row.hidden = true;
         eyebrow.hidden = true;
+        hint.hidden = true;
         reveal();
         result.hidden = false;
       } else {

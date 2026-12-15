@@ -1,5 +1,21 @@
 /* ===== SOFT GEEK AESTHETIC ===== */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+/* Self-hosted JetBrains Mono (Latin + Latin-ext), no third-party font request */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --bg: #fafbfc;
@@ -10,7 +26,7 @@
   --border-soft: #e7eaef;
 
   --text: #23272e;
-  --text-dim: #70767f;
+  --text-dim: #5d646e;
   --text-bright: #10141a;
 
   --green: #1e3a5f;
@@ -18,7 +34,7 @@
   --green-mid: #1e3a5f30;
   --teal: #2a4f7a;
   --teal-soft: #2a4f7a18;
-  --amber: #8a6d3b;
+  --amber: #7a5f2e;
   --amber-soft: #8a6d3b12;
   --red: #c0392b;
   --red-soft: #c0392b15;
@@ -1134,11 +1150,15 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ===== SCROLL ANIMATIONS ===== */
 .fade-in {
-  opacity: 0;
-  transform: translateY(16px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
-.fade-in.visible {
+html.js .fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+}
+html.js .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1225,4 +1245,35 @@ body.lang-cn .card[data-lang="cn"] { display: block; }
   body::before { opacity: 0.15; }
   .navbar { background: rgba(16, 20, 26, 0.9); }
   .hero { background: linear-gradient(160deg, #10141a 0%, #161b22 50%, #1a2230 100%); }
+}
+
+/* ===== HOME / ABOUT / FEED / CONTACT HELPERS ===== */
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.home-section-head .section-title { margin-bottom: 0; }
+.home-more {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.home-more:hover { color: var(--green); }
+.home-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.home-card .home-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.home-card .tech-tag { font-size: 0.72rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.feed-link { text-align: right; margin: -12px 0 16px; font-family: var(--font-mono); font-size: 0.76rem; }
+.cg-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .home-section-head { flex-direction: column; gap: 4px; }
 }

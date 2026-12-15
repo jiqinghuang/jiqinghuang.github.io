@@ -2,7 +2,7 @@
 
 JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 
-> 最后更新: 2026-11-25
+> 最后更新: 2026-12-15
 
 ## 页面结构
 
@@ -28,6 +28,10 @@ JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 - **高斯积分解锁门**：联系方式用一道高斯积分题守护，答对才显示邮箱
 - **中英双语**：所有页面支持中英文切换
 - **响应式 + 终端风格**：JetBrains Mono + 命令提示符风首页
+- **自托管字体**：JetBrains Mono woff2（`assets/fonts/`），不依赖 Google Fonts
+- **RSS 订阅**：`feed.xml`（投资专栏，5 篇文章）
+- **社交分享图**：`assets/og-image.png`（1200×630）
+- **文章公共样式**：`css/article.css`
 
 ## 技术栈
 

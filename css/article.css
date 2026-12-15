@@ -1,0 +1,161 @@
+/* Shared styles for all investment articles (article-*.html). */
+.article-body { max-width: 720px; margin: 0 auto; }
+.article-body h2 {
+  font-size: 1.15rem;
+  color: var(--text-bright);
+  margin: 48px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  font-weight: 600;
+}
+.article-body h3 {
+  font-size: 1rem;
+  color: var(--text-bright);
+  margin: 32px 0 12px;
+  font-weight: 600;
+}
+.article-body p {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 2;
+  margin-bottom: 16px;
+}
+.article-body strong { color: var(--text-bright); }
+.article-body .math-block {
+  font-family: var(--font-mono);
+  background: var(--bg-alt);
+  border-left: 3px solid var(--green);
+  padding: 12px 16px;
+  margin: 20px 0;
+  font-size: 0.88rem;
+  color: var(--text-bright);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  line-height: 1.9;
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.88rem;
+}
+.article-body th, .article-body td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+.article-body th {
+  background: var(--bg-alt);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.article-body td { color: var(--text); }
+.article-body .callout {
+  font-family: var(--font-mono);
+  background: var(--bg-alt);
+  border-left: 3px solid var(--amber);
+  padding: 10px 14px;
+  margin: 16px 0;
+  font-size: 0.88rem;
+  color: var(--text-bright);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.article-body .pull-quote {
+  font-family: var(--font-mono);
+  background: var(--green);
+  color: #fff;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 34px 32px 30px;
+  margin: 40px 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 28px rgba(30, 58, 95, 0.28);
+}
+.article-body .pull-quote::before {
+  content: '\201C';
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 0.6;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 14px;
+}
+.article-body .closing {
+  margin-top: 48px;
+  padding: 24px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-lg);
+  border-left: 3px solid var(--amber);
+}
+.article-body .closing p { color: var(--text-bright); font-weight: 500; }
+.article-body .reference {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+.article-info {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.article-info .meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+.article-info h1 {
+  font-size: 1.8rem;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+
+/* Also used by article-wolves-butcher.html */
+.article-body blockquote.classical {
+  background: var(--bg-alt);
+  padding: 20px 24px;
+  margin: 20px 0;
+  font-size: 0.9rem;
+  line-height: 2.2;
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  font-style: normal;
+}
+
+/* ===== Article navigation / back link ===== */
+.article-back {
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.article-back a { color: var(--text-dim); }
+.article-back a:hover { color: var(--green); }
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.article-nav a { max-width: 48%; }
+.article-nav .article-nav-next { margin-left: auto; text-align: right; }
+@media (max-width: 600px) {
+  .article-nav { flex-direction: column; }
+  .article-nav a { max-width: 100%; }
+}
+@media (max-width: 768px) {
+  .article-info h1 { font-size: 1.45rem; }
+}

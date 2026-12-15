@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="Outbound IP Desktop Widget | JQ" data-title-cn="出口 IP 桌面悬浮窗 | JQ">
+<html lang="en" data-title-en="Outbound IP Desktop Widget | Jiqing Huang (JQ)" data-title-cn="出口 IP 桌面悬浮窗 | 黄汲清（JQ）">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Outbound IP Desktop Widget | JQ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Outbound IP Desktop Widget | Jiqing Huang (JQ)</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* style.css 没有给 code 定义样式（站点此前未用过该元素），
        这里补一条，让行内代码用站点自己的等宽字体而不是浏览器默认的 monospace。 */
     code { font-family: var(--font-mono); font-size: 0.88em; }
   </style>
-  <meta name="description" content="A ~1 MB single-file Windows desktop card that shows your outbound IP, geolocation and ASN — plus five live badges telling you whether the tunnel actually carries your traffic, and what else overlaps with it, with network-aware auto refresh and optional expected-exit checks — zero runtime dependencies, no installer | 约 1 MB 单文件 Windows 桌面悬浮卡片，三行显示出口 IP、归属地，以及五个状态徽章：隧道是否接管、IPv6 是否泄漏、靠什么出去、时区是否一致、DNS 是否走隧道。网络变化会自动刷新，可配置期望出口；零运行时依赖、无需安装">
+  <meta name="description" content="Outbound IP desktop widget: ~1 MB Windows exe, five live status badges, auto refresh | 出口 IP 桌面悬浮窗：约 1 MB 单文件，五个状态徽章，自动刷新">
+  <meta name="author" content="Jiqing Huang">
   <link rel="canonical" href="https://jiqinghuang.github.io/project-ip-float.html">
+  <link rel="alternate" type="application/rss+xml" title="JQ — Trading Journal" href="https://jiqinghuang.github.io/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JQ">
-  <meta property="og:title" content="Outbound IP Desktop Widget | JQ">
-  <meta property="og:description" content="A ~1 MB single-file Windows desktop card that shows your outbound IP, geolocation and ASN, with five live status badges for tunnel, IPv6, egress path, timezone and DNS, with network-aware auto refresh and optional expected-exit checks — zero runtime dependencies, no installer | 约 1 MB 单文件 Windows 桌面悬浮卡片，三行显示出口 IP、归属地，以及五个状态徽章">
+  <meta property="og:title" content="Outbound IP Desktop Widget | Jiqing Huang (JQ)">
+  <meta property="og:description" content="Outbound IP desktop widget: ~1 MB Windows exe, five live status badges, auto refresh | 出口 IP 桌面悬浮窗：约 1 MB 单文件，五个状态徽章，自动刷新">
   <meta property="og:url" content="https://jiqinghuang.github.io/project-ip-float.html">
-  <meta property="og:image" content="https://jiqinghuang.github.io/assets/ip-float/card.png">
+  <meta property="og:image" content="https://jiqinghuang.github.io/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Outbound IP Desktop Widget | JQ">
-  <meta name="twitter:description" content="A ~1 MB single-file Windows desktop card showing your outbound IP, geolocation and ASN, with five live status badges for tunnel, IPv6, egress path, timezone and DNS, with network-aware auto refresh and optional expected-exit checks — zero runtime dependencies.">
-  <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/ip-float/card.png">
+  <meta name="twitter:title" content="Outbound IP Desktop Widget | Jiqing Huang (JQ)">
+  <meta name="twitter:description" content="Outbound IP desktop widget: ~1 MB Windows exe, five live status badges, auto refresh | 出口 IP 桌面悬浮窗：约 1 MB 单文件，五个状态徽章，自动刷新">
+  <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/og-image.png">
 </head>
 <body>
   <nav class="navbar">

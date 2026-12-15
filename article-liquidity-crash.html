@@ -1,144 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="When Everyone Is Selling: The Anatomy of a Liquidity Crash | JQ" data-title-cn="当所有人都在卖：股灾的底层原理 | JQ">
+<html lang="en" data-title-en="When Everyone Is Selling: The Anatomy of a Liquidity Crash | Jiqing Huang (JQ)" data-title-cn="当所有人都在卖：股灾的底层原理 | 黄汲清（JQ）">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>When Everyone Is Selling: The Anatomy of a Liquidity Crash | JQ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>When Everyone Is Selling: The Anatomy of a Liquidity Crash | Jiqing Huang (JQ)</title>
   <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse — marginal pricing, forced sellers, leverage and machine trading | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/article.css">
+  <meta name="description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
+  <meta name="author" content="Jiqing Huang">
+  <meta property="article:published_time" content="2026-11-22">
   <link rel="canonical" href="https://jiqinghuang.github.io/article-liquidity-crash.html">
+  <link rel="alternate" type="application/rss+xml" title="JQ — Trading Journal" href="https://jiqinghuang.github.io/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JQ">
-  <meta property="og:title" content="当所有人都在卖：股灾的底层原理 | JQ">
-  <meta property="og:description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse — marginal pricing, forced sellers, leverage and machine trading | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
+  <meta property="og:title" content="当所有人都在卖：股灾的底层原理 | Jiqing Huang (JQ)">
+  <meta property="og:description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
   <meta property="og:url" content="https://jiqinghuang.github.io/article-liquidity-crash.html">
-  <meta property="og:image" content="https://jiqinghuang.github.io/favicon.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="当所有人都在卖：股灾的底层原理 | JQ">
-  <meta name="twitter:description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse — marginal pricing, forced sellers, leverage and machine trading | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
-  <style>
-    .article-body { max-width: 720px; margin: 0 auto; }
-    .article-body h2 {
-      font-size: 1.15rem;
-      color: var(--text-bright);
-      margin: 48px 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-      font-weight: 600;
-    }
-    .article-body h3 {
-      font-size: 1rem;
-      color: var(--text-bright);
-      margin: 32px 0 12px;
-      font-weight: 600;
-    }
-    .article-body p {
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 2;
-      margin-bottom: 16px;
-    }
-    .article-body strong { color: var(--text-bright); }
-    .article-body .math-block {
-      font-family: var(--font-mono);
-      background: var(--bg-alt);
-      border-left: 3px solid var(--green);
-      padding: 12px 16px;
-      margin: 20px 0;
-      font-size: 0.88rem;
-      color: var(--text-bright);
-      border-radius: 0 var(--radius) var(--radius) 0;
-      line-height: 1.9;
-    }
-    .article-body table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.88rem;
-    }
-    .article-body th, .article-body td {
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      text-align: left;
-    }
-    .article-body th {
-      background: var(--bg-alt);
-      font-weight: 600;
-      color: var(--text-bright);
-    }
-    .article-body td { color: var(--text); }
-    .article-body .callout {
-      font-family: var(--font-mono);
-      background: var(--bg-alt);
-      border-left: 3px solid var(--amber);
-      padding: 10px 14px;
-      margin: 16px 0;
-      font-size: 0.88rem;
-      color: var(--text-bright);
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .article-body .pull-quote {
-      font-family: var(--font-mono);
-      background: var(--green);
-      color: #fff;
-      font-size: 1.22rem;
-      font-weight: 700;
-      line-height: 1.9;
-      letter-spacing: 0.05em;
-      text-align: center;
-      padding: 34px 32px 30px;
-      margin: 40px 0;
-      border-radius: var(--radius-lg);
-      box-shadow: 0 12px 28px rgba(30, 58, 95, 0.28);
-    }
-    .article-body .pull-quote::before {
-      content: '\201C';
-      display: block;
-      font-family: Georgia, serif;
-      font-size: 3.2rem;
-      font-weight: 700;
-      line-height: 0.6;
-      color: rgba(255, 255, 255, 0.45);
-      margin-bottom: 14px;
-    }
-    .article-body .closing {
-      margin-top: 48px;
-      padding: 24px;
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      border-left: 3px solid var(--amber);
-    }
-    .article-body .closing p { color: var(--text-bright); font-weight: 500; }
-    .article-body .reference {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-soft);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.9;
-      color: var(--text-dim);
-    }
-    .article-info {
-      text-align: center;
-      margin-bottom: 48px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .article-info .meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--green);
-      margin-bottom: 12px;
-    }
-    .article-info h1 {
-      font-size: 1.8rem;
-      color: var(--text-bright);
-      line-height: 1.4;
-    }
-  </style>
+  <meta property="og:image" content="https://jiqinghuang.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="当所有人都在卖：股灾的底层原理 | Jiqing Huang (JQ)">
+  <meta name="twitter:description" content="Liquidity-driven crashes: why fundamentals can stay intact while prices collapse | 流动性股灾：为什么基本面没变，股市也会突然暴跌">
+  <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/og-image.png">
 </head>
 <body>
   <nav class="navbar">
@@ -163,10 +47,12 @@
   <section class="section" style="padding-top:120px">
     <div class="container article-body">
 
+      <p class="article-back"><a href="investment.html">← <span data-lang="cn">返回投资专栏</span><span data-lang="en">Back to Trading Journal</span></a></p>
+
       <!-- Chinese Version -->
       <div data-lang="cn">
         <div class="article-info">
-          <div class="meta">2026.11.22 &nbsp;·&nbsp; JQ</div>
+          <div class="meta"><time datetime="2026-11-22">2026.11.22</time> &nbsp;·&nbsp; JQ &nbsp;·&nbsp; 阅读约 9 分钟</div>
           <h1>当所有人都在卖：股灾的底层原理</h1>
         </div>
 
@@ -240,7 +126,7 @@
       <!-- English Version -->
       <div data-lang="en">
         <div class="article-info">
-          <div class="meta">2026.11.22 &nbsp;&middot;&nbsp; JQ</div>
+          <div class="meta"><time datetime="2026-11-22">2026.11.22</time> &nbsp;&middot;&nbsp; JQ &nbsp;&middot;&nbsp; 10 min read</div>
           <h1>When Everyone Is Selling: The Anatomy of a Liquidity Crash</h1>
         </div>
 
@@ -311,6 +197,10 @@
         <p class="reference">This article is based on Lin Chao’s video “A Deep Dive into the Mechanics of a Stock Market Crash” and is not investment advice. Video: [YouTube](https://www.youtube.com/watch?v=pQvSkLSleFo) · [Bilibili](https://www.bilibili.com/video/BV1Jos36cEPy)</p>
       </div>
 
+
+      <nav class="article-nav" aria-label="Article navigation">
+        <a class="article-nav-prev" rel="prev" href="article-power-law.html">← <span data-lang="cn">上一篇：从畅销书榜到市值榜：为什么押中特斯拉救不了你</span><span data-lang="en">Previous: From Bestsellers to Market Caps: Why Picking Tesla Can't Save You</span></a>
+      </nav>
     </div>
   </section>
 

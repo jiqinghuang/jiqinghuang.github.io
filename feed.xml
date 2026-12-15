@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>JQ — Trading Journal</title>
+    <link>https://jiqinghuang.github.io/investment.html</link>
+    <description>Trading notes and reflections by JQ — 中英双语投资专栏</description>
+    <language>zh-cn</language>
+    <atom:link href="https://jiqinghuang.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>当所有人都在卖：股灾的底层原理 / When Everyone Is Selling: The Anatomy of a Liquidity Crash</title>
+      <link>https://jiqinghuang.github.io/article-liquidity-crash.html</link>
+      <guid isPermaLink="true">https://jiqinghuang.github.io/article-liquidity-crash.html</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <description>为什么基本面没变，好股票也会突然暴跌？从边际定价、被迫卖家、杠杆，到高频做市、期权对冲、波动率目标基金与被动 ETF，拆解一场流动性股灾的连锁反应。 / Why can good stocks collapse while fundamentals stay intact? From marginal pricing and forced sellers to HFT, options hedging, volatility-target funds and passive ETFs — the chain reaction behind a liquidity-driven crash.</description>
+    </item>
+    <item>
+      <title>从畅销书榜到市值榜：为什么押中特斯拉救不了你 / From Bestsellers to Market Caps: Why Picking Tesla Can't Save You</title>
+      <link>https://jiqinghuang.github.io/article-power-law.html</link>
+      <guid isPermaLink="true">https://jiqinghuang.github.io/article-power-law.html</guid>
+      <pubDate>Sat, 17 Oct 2026 00:00:00 +0000</pubDate>
+      <description>金融市场是幂律的博览会：4% 的股票创造全部财富，畅销书榜同一个形状。聊聊正态与幂律两个世界里，「平均数陷阱」「事后偏差」与「赔率幻觉」，以及普通人参与右尾的三种合法姿势。 / Financial markets are a power-law fair: 4% of stocks create all the wealth, just like the bestseller list. On the average trap, hindsight bias and the odds illusion in normal vs power-law worlds — and the three legal postures for ordinary investors to reach the right tail.</description>
+    </item>
+    <item>
+      <title>纹丝不动的艺术 / The Art of Sitting Still</title>
+      <link>https://jiqinghuang.github.io/article-sitting-still.html</link>
+      <guid isPermaLink="true">https://jiqinghuang.github.io/article-sitting-still.html</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+      <description>大涨大跌中持有不动，是高手的心法还是懒人的借口？从择时的数学陷阱、收益日的集中分布，到三个不能越界的适用前提，聊聊「什么都不做」这件事的好坏。 / Holding still through violent swings — a master's discipline or a lazy excuse? From the mathematical trap of market timing and the concentration of return days to the three preconditions that make stillness work, on the good and bad of doing nothing.</description>
+    </item>
+    <item>
+      <title>狼与屠夫：同一场博弈的两种误判 / The Butcher and the Wolves: Two Misjudgments in One Game</title>
+      <link>https://jiqinghuang.github.io/article-wolves-butcher.html</link>
+      <guid isPermaLink="true">https://jiqinghuang.github.io/article-wolves-butcher.html</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+      <description>从《聊斋志异·狼三则》看交易心法。屠夫投骨是亏损补仓，狼分兵是简单事情复杂化，半个身子卡在洞里是不止损。三百年前的故事，今天的市场还在重演。 / Trading lessons from a 300-year-old Chinese fable. The butcher throwing bones is averaging down. The wolves' elaborate plan is over-complicating a winning trade. Half a body stuck in a hole — that's refusing to cut losses. The market still runs the same script.</description>
+    </item>
+    <item>
+      <title>你交易，有人在数钱 / You Trade. Someone Is Counting.</title>
+      <link>https://jiqinghuang.github.io/article-trading-fees.html</link>
+      <guid isPermaLink="true">https://jiqinghuang.github.io/article-trading-fees.html</guid>
+      <pubDate>Sun, 17 May 2026 00:00:00 +0000</pubDate>
+      <description>手续费：交易中最安静的杀手。从复利反噬到机器学习的正则化类比，聊聊那个被大多数人忽视的数学现实。 / Trading fees: the quietest killer in your portfolio. From compound erosion to a machine learning analogy on regularization — the math most traders ignore.</description>
+    </item>
+  </channel>
+</rss>

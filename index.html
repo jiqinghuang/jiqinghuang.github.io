@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="JQ" data-title-cn="JQ">
+<html lang="en" data-title-en="Jiqing Huang (黄汲清) — Quant Trading & Risk Management | JQ" data-title-cn="黄汲清（Jiqing Huang）— 量化交易与风险管理 | JQ">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JQ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Jiqing Huang (黄汲清) — Quant Trading & Risk Management | JQ</title>
   <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="JQ — State-Owned Financial Enterprise, Quant Trading, Machine Learning | 国有金融企业 · 量化交易 · 机器学习">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="Jiqing Huang (黄汲清) — Quant Trading, Risk Management & Machine Learning | 黄汲清 — 量化交易、风险管理与机器学习">
+  <meta name="author" content="Jiqing Huang">
   <link rel="canonical" href="https://jiqinghuang.github.io/index.html">
+  <link rel="alternate" type="application/rss+xml" title="JQ — Trading Journal" href="https://jiqinghuang.github.io/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JQ">
-  <meta property="og:title" content="JQ">
-  <meta property="og:description" content="JQ — State-Owned Financial Enterprise, Quant Trading, Machine Learning | 国有金融企业 · 量化交易 · 机器学习">
+  <meta property="og:title" content="Jiqing Huang (黄汲清) — Quant Trading & Risk Management | JQ">
+  <meta property="og:description" content="Jiqing Huang (黄汲清) — Quant Trading, Risk Management & Machine Learning | 黄汲清 — 量化交易、风险管理与机器学习">
   <meta property="og:url" content="https://jiqinghuang.github.io/index.html">
-  <meta property="og:image" content="https://jiqinghuang.github.io/favicon.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="JQ">
-  <meta name="twitter:description" content="JQ — State-Owned Financial Enterprise, Quant Trading, Machine Learning | 国有金融企业 · 量化交易 · 机器学习">
+  <meta property="og:image" content="https://jiqinghuang.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jiqing Huang (黄汲清) — Quant Trading & Risk Management | JQ">
+  <meta name="twitter:description" content="Jiqing Huang (黄汲清) — Quant Trading, Risk Management & Machine Learning | 黄汲清 — 量化交易、风险管理与机器学习">
+  <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/og-image.png">
 </head>
 <body>
   <nav class="navbar">
@@ -68,6 +70,61 @@
           <span data-lang="cn">了解更多</span>
           <span data-lang="en">About Me</span>
         </a>
+        <a href="https://github.com/jiqinghuang" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Projects (home) -->
+  <section class="section">
+    <div class="container">
+      <div class="home-section-head fade-in">
+        <h2 class="section-title"><span data-lang="cn">精选项目</span><span data-lang="en">Selected Projects</span></h2>
+        <a class="home-more" href="projects.html"><span data-lang="cn">全部项目 →</span><span data-lang="en">All projects →</span></a>
+      </div>
+      <div class="card-grid fade-in">
+        <a href="project-quant-trading.html" class="card home-card">
+          <h3><span data-lang="cn">量化交易策略系统</span><span data-lang="en">Quantitative Trading System</span></h3>
+          <p><span data-lang="cn">10 种趋势跟踪策略 × 69 个商品品种，四层管道从 Wind 数据采集一路走到绩效报告。</span><span data-lang="en">10 trend-following strategies across 69 futures symbols — a four-layer pipeline from Wind data to performance reports.</span></p>
+          <div class="home-tags"><span class="tech-tag">Python</span><span class="tech-tag">Polars</span><span class="tech-tag">NumPy</span></div>
+        </a>
+        <a href="project-solitaire.html" class="card home-card">
+          <h3><span data-lang="cn">纸牌接龙</span><span data-lang="en">Klondike Solitaire</span></h3>
+          <p><span data-lang="cn">零依赖 Win95 纸牌接龙复刻，内置牌局求解器：可胜 / 死局 / 暂不确定三态判定与完整必胜路线。</span><span data-lang="en">A zero-dependency Win95 Klondike replica with a deal solver: winnable / dead / undetermined verdicts and the full winning line.</span></p>
+          <div class="home-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">Vanilla JS</span><span class="tech-tag">Zero Dependency</span></div>
+        </a>
+        <a href="project-ip-float.html" class="card home-card">
+          <h3><span data-lang="cn">出口 IP 桌面悬浮窗</span><span data-lang="en">Outbound IP Desktop Widget</span></h3>
+          <p><span data-lang="cn">约 1 MB 单文件 Windows 桌面卡片：三行显示出口 IP、归属地与五个状态徽章，网络一变 30 秒内自动刷新。</span><span data-lang="en">A ~1 MB single-file Windows desktop card: outbound IP, geolocation and five live badges, refreshed within 30 s of a network change.</span></p>
+          <div class="home-tags"><span class="tech-tag">C++17</span><span class="tech-tag">Win32</span><span class="tech-tag">Zero Dependency</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Writing (home) -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="home-section-head fade-in">
+        <h2 class="section-title"><span data-lang="cn">最新文章</span><span data-lang="en">Latest Writing</span></h2>
+        <a class="home-more" href="investment.html"><span data-lang="cn">全部文章 →</span><span data-lang="en">All writing →</span></a>
+      </div>
+      <div class="article-list">
+        <a href="article-liquidity-crash.html" class="article-card fade-in" style="text-decoration:none">
+          <span class="article-meta">2026.11.22</span>
+          <h3><span data-lang="cn">当所有人都在卖：股灾的底层原理</span><span data-lang="en">When Everyone Is Selling: The Anatomy of a Liquidity Crash</span></h3>
+          <p><span data-lang="cn">为什么基本面没变，好股票也会突然暴跌？从边际定价、被迫卖家、杠杆，到高频做市、期权对冲、波动率目标基金与被动 ETF，拆解一场流动性股灾的连锁反应。</span><span data-lang="en">Why can good stocks collapse while fundamentals stay intact? From marginal pricing and forced sellers to HFT, options hedging, volatility-target funds and passive ETFs — the chain reaction behind a liquidity-driven crash.</span></p>
+        </a>
+        <a href="article-power-law.html" class="article-card fade-in" style="text-decoration:none">
+          <span class="article-meta">2026.10.17</span>
+          <h3><span data-lang="cn">从畅销书榜到市值榜：为什么押中特斯拉救不了你</span><span data-lang="en">From Bestsellers to Market Caps: Why Picking Tesla Can't Save You</span></h3>
+          <p><span data-lang="cn">金融市场是幂律的博览会：4% 的股票创造全部财富，畅销书榜同一个形状。聊聊正态与幂律两个世界里，「平均数陷阱」「事后偏差」与「赔率幻觉」，以及普通人参与右尾的三种合法姿势。</span><span data-lang="en">Financial markets are a power-law fair: 4% of stocks create all the wealth, just like the bestseller list. On the average trap, hindsight bias and the odds illusion in normal vs power-law worlds — and the three legal postures for ordinary investors to reach the right tail.</span></p>
+        </a>
+        <a href="article-sitting-still.html" class="article-card fade-in" style="text-decoration:none">
+          <span class="article-meta">2026.07.21</span>
+          <h3><span data-lang="cn">纹丝不动的艺术</span><span data-lang="en">The Art of Sitting Still</span></h3>
+          <p><span data-lang="cn">大涨大跌中持有不动，是高手的心法还是懒人的借口？从择时的数学陷阱、收益日的集中分布，到三个不能越界的适用前提，聊聊「什么都不做」这件事的好坏。</span><span data-lang="en">Holding still through violent swings — a master's discipline or a lazy excuse? From the mathematical trap of market timing and the concentration of return days to the three preconditions that make stillness work, on the good and bad of doing nothing.</span></p>
+        </a>
       </div>
     </div>
   </section>
@@ -84,7 +141,6 @@
         <button type="button" class="contact-reveal-btn" id="contact-open">
           <span data-lang="cn">联系我</span><span data-lang="en">Contact</span>
         </button>
-      </div>
       </div>
       <p class="footer-copy">&copy; 2026 JQ</p>
     </div>
