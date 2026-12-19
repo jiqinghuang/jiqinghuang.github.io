@@ -61,8 +61,8 @@
 }
 .article-body .pull-quote {
   font-family: var(--font-mono);
-  background: var(--green);
-  color: #fff;
+  background: var(--accent-bg);
+  color: var(--on-accent);
   font-size: 1.22rem;
   font-weight: 700;
   line-height: 1.9;
@@ -129,6 +129,17 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-soft);
   font-style: normal;
+}
+
+.article-body .content-note {
+  margin-top: 40px;
+  margin-bottom: 8px;
+}
+.article-body .content-note p {
+  margin-bottom: 0;
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--text);
 }
 
 /* ===== Article navigation / back link ===== */

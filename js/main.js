@@ -161,6 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const lbClose = lightbox.querySelector('.lightbox-close');
     let lastFocus = null;
 
+    // 弹层在未打开时 display:none；补齐对话框语义，Esc 可关闭，Tab 留在弹层内。
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    if (!lightbox.hasAttribute('aria-label')) lightbox.setAttribute('aria-label', 'Enlarged chart / 放大图表');
+
     const openLb = (item) => {
       const img = item.querySelector('img');
       if (!img) return;
@@ -179,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!item.hasAttribute('role')) item.setAttribute('role', 'button');
       if (!item.hasAttribute('aria-label')) {
         const img = item.querySelector('img');
-        item.setAttribute('aria-label', img && img.alt ? 'Enlarge: ' + img.alt : 'Enlarge chart');
+        item.setAttribute('aria-label', img && img.alt ? '放大查看 / Enlarge: ' + img.alt : '放大查看图表 / Enlarge chart');
       }
       item.addEventListener('click', () => openLb(item));
       item.addEventListener('keydown', e => {
@@ -198,7 +203,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (lbClose) lbClose.addEventListener('click', close);
     lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        if (lbClose) lbClose.focus();
+      }
+    });
   }
 
   // Contact gate: squared Gaussian integral modal
@@ -208,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.className = 'cg-overlay';
     overlay.innerHTML = `
       <div class="cg-modal" role="dialog" aria-modal="true" aria-labelledby="cg-title">
-        <button class="cg-close" type="button" aria-label="Close">&times;</button>
+        <button class="cg-close" type="button" aria-label="关闭 / Close">&times;</button>
         <div class="cg-body">
           <p class="cg-eyebrow" id="cg-title"><span data-lang="cn">证明你是同行</span><span data-lang="en">Prove you're a peer</span></p>
           <div class="cg-formula">
@@ -223,11 +235,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="cg-eq">=&nbsp;?</span>
           </div>
           <div class="cg-row">
-            <input type="text" class="cg-input" placeholder="?" autocomplete="off">
-            <button type="button" class="cg-go">&rarr;</button>
+            <input type="text" class="cg-input" placeholder="?" autocomplete="off" aria-label="答案 / Answer" aria-describedby="cg-hint">
+            <button type="button" class="cg-go" aria-label="提交答案 / Submit answer">&rarr;</button>
           </div>
-          <p class="cg-hint"><span data-lang="cn">输入 π 或数值，例如 3.1416</span><span data-lang="en">Type π or a number, e.g. 3.1416</span></p>
-          <div class="cg-result" aria-live="polite" hidden></div>
+          <p class="cg-hint" id="cg-hint"><span data-lang="cn">输入 π 或数值，例如 3.1416</span><span data-lang="en">Type π or a number, e.g. 3.1416</span></p>
+          <div class="cg-result" role="status" aria-live="polite" hidden></div>
         </div>
       </div>`;
     document.body.appendChild(overlay);
@@ -246,15 +258,24 @@ document.addEventListener('DOMContentLoaded', () => {
     openBtn.addEventListener('click', open);
     closeBtn.addEventListener('click', close);
     overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    // Trap Tab focus inside the dialog while it is open.
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+    // Trap Tab focus inside the dialog while it is open, including revealed links.
     overlay.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return;
-      const items = Array.from(overlay.querySelectorAll('button, input')).filter(el => !el.disabled && !el.hidden && el.offsetParent !== null);
+      const items = Array.from(overlay.querySelectorAll('a[href], button, input')).filter(el => !el.disabled && !el.hidden && el.offsetParent !== null);
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      input.classList.remove('cg-input-err');
+      if (result.classList.contains('cg-result-error')) {
+        result.hidden = true;
+        result.textContent = '';
+        result.classList.remove('cg-result-error');
+      }
     });
 
     const normalize = s => s.toLowerCase().replace(/\s+/g, '')
@@ -271,6 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const gh = fromCodes([104,116,116,112,115,58,47,47,103,105,116,104,117,98,46,99,111,109,47,106,105,113,105,110,103,104,117,97,110,103]);
       const addr = u + '@' + d;
       result.innerHTML = '';
+      result.classList.remove('cg-result-error');
       const mail = document.createElement('a');
       mail.href = 'mailto:' + addr;
       mail.textContent = addr;
@@ -282,6 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       result.appendChild(mail);
       result.appendChild(document.createTextNode(' · '));
       result.appendChild(ghLink);
+      return mail;
     };
 
     const check = () => {
@@ -290,15 +313,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const num = /^[0-9]*\.?[0-9]+$/.test(v) ? parseFloat(v) : NaN;
       const ok = accept.includes(v) || (!isNaN(num) && Math.abs(num - Math.PI) < 0.001);
       if (ok) {
+        input.removeAttribute('aria-invalid');
         formula.classList.add('cg-solved');
         row.hidden = true;
         eyebrow.hidden = true;
         hint.hidden = true;
-        reveal();
+        const mail = reveal();
         result.hidden = false;
+        // 输入框随验证成功隐藏：把焦点交给刚显示出来的邮箱链接。
+        mail.focus();
       } else {
+        input.setAttribute('aria-invalid', 'true');
         input.classList.add('cg-input-err');
         input.value = '';
+        result.className = 'cg-result cg-result-error';
+        result.textContent = '答案不对，再试一次。 / Not quite — try again.';
+        result.hidden = false;
         setTimeout(() => input.classList.remove('cg-input-err'), 500);
       }
     };

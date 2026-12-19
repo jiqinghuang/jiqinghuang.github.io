@@ -39,6 +39,12 @@
   --red: #c0392b;
   --red-soft: #c0392b15;
 
+  /* Solid accent surfaces always carry white text. Keep these separate from
+     --green/--teal, which are tuned for readable text/icons on tinted surfaces. */
+  --accent-bg: #1e3a5f;
+  --accent-bg-hover: #2a4f7a;
+  --on-accent: #ffffff;
+
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 
@@ -82,6 +88,28 @@ a { color: var(--green); text-decoration: none; transition: color var(--transiti
 a:hover { color: var(--teal); }
 
 img { max-width: 100%; height: auto; display: block; }
+
+/* Keyboard users can bypass the fixed navbar and jump straight to the page content. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transform: translateY(calc(-100% - 24px));
+  transition: transform var(--transition), color var(--transition);
+}
+.skip-link:focus { transform: translateY(0); color: var(--on-accent); }
+
+main { display: block; }
+main:focus { outline: none; }
 
 ::selection { background: var(--green-mid); color: var(--text-bright); }
 
@@ -221,8 +249,8 @@ img { max-width: 100%; height: auto; display: block; }
 
 .lang-toggle span.active,
 .lang-toggle button.active {
-  background: var(--green);
-  color: #fff;
+  background: var(--accent-bg);
+  color: var(--on-accent);
 }
 
 /* 键盘可见焦点：全站统一，不依赖浏览器默认 */
@@ -237,6 +265,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fade-in { transition: none; transform: none; }
+  .hero::before, .hero::after, .hero-prompt .cursor { animation: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -381,14 +410,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .btn-primary {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  border: 1px solid var(--accent-bg);
 }
 .btn-primary:hover {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #fff;
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-bg-hover);
+  color: var(--on-accent);
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
@@ -1125,19 +1154,21 @@ img { max-width: 100%; height: auto; display: block; }
   75% { transform: translateX(5px); }
 }
 .cg-go {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  border: 1px solid var(--accent-bg);
   border-radius: var(--radius);
   font-size: 1.05rem;
   padding: 9px 18px;
   cursor: pointer;
   transition: all var(--transition);
 }
-.cg-go:hover { background: var(--teal); border-color: var(--teal); }
+.cg-go:hover { background: var(--accent-bg-hover); border-color: var(--accent-bg-hover); color: var(--on-accent); }
 
-.cg-result { font-size: 0.95rem; animation: cg-fadein 0.4s; }
+.cg-result { font-size: 0.95rem; line-height: 1.8; animation: cg-fadein 0.4s; }
+.cg-result[hidden] { display: none; }
 .cg-result a { color: var(--green); font-weight: 500; }
+.cg-result-error { color: var(--red); font-family: var(--font-mono); font-size: 0.78rem; }
 @keyframes cg-fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .cg-solved { opacity: 0.35; }
 
@@ -1145,7 +1176,6 @@ img { max-width: 100%; height: auto; display: block; }
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--text-dim);
-  opacity: 0.5;
 }
 
 /* ===== SCROLL ANIMATIONS ===== */
@@ -1240,12 +1270,33 @@ body.lang-cn .card[data-lang="cn"] { display: block; }
     --amber-soft: #c9a86a12;
     --red: #e07a6a;
     --red-soft: #e07a6a15;
+    /* Deeper solid fills keep white labels >= 5.6:1; --green/--teal stay light for text. */
+    --accent-bg: #306aa0;
+    --accent-bg-hover: #3a75ad;
+    --on-accent: #ffffff;
     color-scheme: dark;
   }
   body::before { opacity: 0.15; }
   .navbar { background: rgba(16, 20, 26, 0.9); }
   .hero { background: linear-gradient(160deg, #10141a 0%, #161b22 50%, #1a2230 100%); }
 }
+
+/* Shared disclosure used by the trading journal and research project pages. */
+.content-note {
+  margin-top: 28px;
+  padding: 16px 18px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.85;
+  text-align: left;
+}
+.content-note strong { color: var(--text-bright); font-weight: 600; }
+.content-note p { margin: 0; }
+.section-alt .content-note { background: var(--bg-card); }
 
 /* ===== HOME / ABOUT / FEED / CONTACT HELPERS ===== */
 .home-section-head {
