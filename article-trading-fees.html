@@ -10,6 +10,7 @@
   <meta name="description" content="Trading fees: the quietest killer in your portfolio | 你交易，有人在数钱">
   <meta name="author" content="Jiqing Huang">
   <meta property="article:published_time" content="2026-05-17">
+  <meta property="article:modified_time" content="2026-12-19">
   <link rel="canonical" href="https://jiqinghuang.github.io/article-trading-fees.html">
   <link rel="alternate" type="application/rss+xml" title="JQ — Trading Journal" href="https://jiqinghuang.github.io/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -73,7 +74,8 @@
           "@id": "https://jiqinghuang.github.io/investment.html#blog",
           "name": "Trading Journal / 投资专栏",
           "url": "https://jiqinghuang.github.io/investment.html"
-        }
+        },
+        "dateModified": "2026-12-19"
       }
     ]
   }
@@ -110,7 +112,7 @@
       <!-- Chinese Version -->
       <div data-lang="cn">
         <div class="article-info">
-          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;·&nbsp; JQ &nbsp;·&nbsp; 阅读约 5 分钟</div>
+          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;·&nbsp; JQ &nbsp;·&nbsp; 阅读约 5 分钟 &nbsp;·&nbsp; 更新 <time datetime="2026-12-19">2026.12.19</time></div>
           <h1>你交易，有人在数钱</h1>
         </div>
 
@@ -161,7 +163,7 @@
         <h2>五、回测中最诚实的检验</h2>
         <p>做量化策略的人都知道回测。但很多回测有一个致命问题：<strong>不计手续费</strong>。</p>
         <p>我的经验是：<strong>回测时加上真实费用，是最简单也最诚实的筛选器。</strong>能扛住费用冲击的策略，才有资格进入实盘。</p>
-        <p>在我的策略回测系统中，10个趋势跟踪策略在黄金期货指数上跑5年，表现最好的 TMA 策略累积收益142%，但它一年只交易约10次。而 Bollinger 策略交易更频繁，结果却是负收益。交易次数和收益之间不是正相关——加上手续费后，这个差距只会更大。</p>
+        <p>以我公开的量化回测口径为例：同一套黄金期货指数（AUFI.WI）在 2020-01-02 至 2026-10-16 的回测里，10 个策略中表现最好的是 TMA (10/30/90)，累积收益 137.96%，整个区间只有 9 笔配对交易；Bollinger 策略交易更频繁，两个版本却分别录得 &minus;47.43% 和 &minus;60.94%。交易次数和收益并不是正相关。这里展示的收益已经扣除了单边 3 bps 交易成本，但费用假设仍偏乐观——真实交易还会遇到滑点、冲击成本和更高的费率，所以这只是历史回测，不是实盘业绩或未来承诺。</p>
 
         <div class="closing">
           <p>手续费不会出现在任何技术指标里，不会在K线上留下痕迹。但它是每一个交易者必须面对的数学现实。</p>
@@ -174,7 +176,7 @@
       <!-- English Version -->
       <div data-lang="en">
         <div class="article-info">
-          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;&middot;&nbsp; JQ &nbsp;&middot;&nbsp; 5 min read</div>
+          <div class="meta"><time datetime="2026-05-17">2026.05.17</time> &nbsp;&middot;&nbsp; JQ &nbsp;&middot;&nbsp; 5 min read &nbsp;&middot;&nbsp; Updated <time datetime="2026-12-19">2026.12.19</time></div>
           <h1>You Trade. Someone Is Counting.</h1>
         </div>
 
@@ -225,7 +227,7 @@
         <h2>V. The Most Honest Backtest Filter</h2>
         <p>Anyone building quantitative strategies knows about backtesting. But many backtests share a fatal flaw: <strong>they ignore fees</strong>.</p>
         <p>My rule: <strong>add real-world fees to your backtest. It's the simplest and most honest filter.</strong> A strategy that survives the drag of fees earns the right to go live.</p>
-        <p>In my own backtesting system, 10 trend-following strategies tested on a gold futures index over 5 years tell the same story. The best performer, TMA, returned 142% cumulatively &mdash; but it only traded about 10 times per year. Bollinger Bands traded more frequently and ended up negative. Trade count and return are not positively correlated &mdash; and after fees, the gap only widens.</p>
+        <p>Take my public backtest as an example: on the same gold futures index (AUFI.WI) from 2020-01-02 to 2026-10-16, the best of the 10 strategies was TMA (10/30/90), with a cumulative return of 137.96% and only nine round-trip trades over the whole period. Bollinger traded more often and lost money: its two versions returned &minus;47.43% and &minus;60.94%. Trade count and returns are not positively correlated. These figures are already net of a 3 bps per-side transaction cost, but that assumption is still optimistic &mdash; real trading also faces slippage, market impact and higher fees. This is a historical backtest, not live performance or a promise of future returns.</p>
 
         <div class="closing">
           <p>Fees don't appear in any technical indicator. They leave no trace on price charts. But they are a mathematical reality every trader must face.</p>
