@@ -57,7 +57,7 @@ python ../margin_model/sync_to_website.py
 - 数据源为 Wind 商品期货指数 parquet，由 `trading_strategy/excel_to_parquet.py` 增量更新
 - **发布口径**：策略收益为扣除单边 3bps 交易成本的净值（表格 caption 已标注）；
   绩效表 9 列（含年化波动率、Sharpe），统计卡数值由同步脚本自动计算
-- **稳健性段落**：由 `trading_strategy/robustness.py` 生成的 `results/robustness.json` 提供，当前在站点 HTML 中静态同步；`verify-site.mjs` 在相邻仓库报告存在时会逐项核对页面数字与该 JSON，发现漂移即失败。行情或策略刷新后须重跑 `python robustness.py` 并同步该块（尚未并入 `update_local_website.py` 的自动写入）
+- **稳健性段落**：由 `trading_strategy/robustness.py` 生成的 `results/robustness.json` 提供。行情或策略刷新后，先运行 `python ../trading_strategy/robustness.py`，再运行 `node scripts/sync-quant-validation.mjs`，即可重新生成页面中的结论、四张表、来源日期与基准/成本/walk-forward 数字；`verify-site.mjs` 在相邻报告存在时会逐项核对页面与该 JSON，发现漂移即失败。`update_local_website.py` 尚未直接调用该站点脚本，因此刷新流程仍分两步。
 
 `project-sudoku.html` 不在此列：它的统计数字（技巧数、测试数等）为**手写**，需随
 [sudoku](https://github.com/jiqinghuang/sudoku) 仓库人工同步。当前 185 条自动化测试
@@ -80,7 +80,12 @@ python ../margin_model/sync_to_website.py
 2026-12-19 口径复核：实际运行了三套仓库已提交的测试产物，sudoku `96 + 89 = 185`、solitaire
 `163 + 142 + 21 + 14 = 340`、minesweeper `2489 + 142 = 2631`，全部通过，站点与 README 中的测试数均准确。
 同日核对 `trading_strategy/results/strategy_results.xlsx` 与由它生成的业绩表逐项一致；手续费文章里旧的
-`142% / 5年` 已更新为当前可复现的 `137.96%`、`2020-01-02` 至 `2026-10-16`，并标注文章更新日期。
+`142% / 5年` 已更新为当时可复现的快照。随后行情更新至 **2026-12-18**，量化回测、稳健性报告、手续费文章、
+保证金模型和两处项目页已全部按最新数据重跑同步：手续费文章现引用 **TMA (10/30/90) +164.00%**（2020-01-02
+至 2026-12-18，9 笔配对交易）与 Bollinger 两版的 **−53.12% / −65.16%**。稳健性区的对照结论也会随快照改变：
+截至 2026-10-16 时最佳固定 TMA 跑输买入持有，而截至 2026-12-18 时 TMA 为 +164.00%、买入持有 +131.74%；
+因此页面同时保留“历史窗口结论可能随样本终点改变”的醒目说明。保证金模型自动选用 `trading_strategy/data`
+的更新数据（本地 fallback 未覆盖），结果见 `../margin_model/README.md` 与项目页。
 
 ## 本地校验
 

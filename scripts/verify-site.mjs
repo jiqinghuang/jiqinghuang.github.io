@@ -193,8 +193,15 @@ if (fs.existsSync(robustnessPath)) {
   for (const fold of rr.walk_forward.folds) { expected.add(fold.training_score.toFixed(2)); expected.add(pct(fold.realized_return)); expected.add(pct(fold.realized_max_drawdown)); }
   const missing = [...expected].filter(s => !quant.includes(s));
   check(quant.includes('id="robustness"') && missing.length === 0, 'project-quant-trading.html validation figures drifted from ../trading_strategy/results/robustness.json: missing ' + missing.join(', '));
-  check(rr.data.end === '2026-10-16' && quant.includes(`数据截至 ${rr.data.end}`) && quant.includes(`through ${rr.data.end}`), 'quant as-of date differs from robustness report');
+  check(/^\d{4}-\d{2}-\d{2}$/.test(rr.data.end) && quant.includes(`数据截至 ${rr.data.end}`) && quant.includes(`through ${rr.data.end}`) && quant.includes(`至 ${rr.data.end} 的日线回测`), 'quant as-of date differs from robustness report');
   check(!/没有展示样本外验证|does not currently report out-of-sample/.test(quant), 'quant disclaimer still claims validation is absent');
+  // The trading-fees essay quotes the same reproducible snapshot; keep it from drifting again.
+  const essay = read('article-trading-fees.html');
+  const tmaNum = (rr.fixed_strategies.TMA_10_30_90.cumulative_return * 100).toFixed(2);
+  const boll20 = Math.abs(rr.fixed_strategies['BOLLINGER_20_2'].cumulative_return * 100).toFixed(2);
+  const boll15 = Math.abs(rr.fixed_strategies['BOLLINGER_20_1.5'].cumulative_return * 100).toFixed(2);
+  check(essay.includes(`2020-01-02 至 ${rr.as_of}`) && (essay.match(new RegExp(`2020-01-02 (?:至|to) ${rr.as_of}`, 'g')) || []).length === 2, 'trading-fees essay snapshot date differs from robustness report / bilingual copies');
+  check(essay.includes(`${tmaNum}%`) && essay.includes(`&minus;${boll20}%`) && essay.includes(`&minus;${boll15}%`), 'trading-fees essay backtest figures drifted from robustness report');
 }
 
 // ---------- Shared assets ----------
