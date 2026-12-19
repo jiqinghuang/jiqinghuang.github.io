@@ -28,13 +28,14 @@
   <meta name="twitter:image" content="https://jiqinghuang.github.io/assets/og-image.png">
 </head>
 <body>
+  <a class="skip-link" href="#main-content"><span data-lang="cn">跳到正文</span><span data-lang="en">Skip to content</span></a>
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">JQ<span class="dot">.</span></a>
       <ul class="nav-links">
         <li><a href="index.html" data-lang="cn">首页</a><a href="index.html" data-lang="en">Home</a></li>
         <li><a href="about.html" data-lang="cn">关于</a><a href="about.html" data-lang="en">About</a></li>
-        <li><a href="projects.html" class="active" data-lang="cn">项目</a><a href="projects.html" class="active" data-lang="en">Projects</a></li>
+        <li><a href="projects.html" class="active" aria-current="true" data-lang="cn">项目</a><a href="projects.html" class="active" aria-current="true" data-lang="en">Projects</a></li>
         <li><a href="investment.html" data-lang="cn">投资</a><a href="investment.html" data-lang="en">Trading</a></li>
         <li>
           <div class="lang-toggle" role="group" aria-label="Language">
@@ -46,6 +47,8 @@
       <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- Hero -->
   <section class="page-hero">
@@ -70,8 +73,8 @@
         </a>
       </div>
       <p style="margin-top:20px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-dim)">
-        <span data-lang="cn">单文件 exe（v3.4.0，约 1 MB），双击即用 —— 不需要安装、不需要管理员权限。<br>Windows 首次运行可能提示安全警告，处理办法见仓库 README。</span>
-        <span data-lang="en">A single ~1 MB exe (v3.4.0) — double-click to run. No installer, no admin rights.<br>Windows may warn on first launch; the README covers the fix.</span>
+        <span data-lang="cn">单文件 exe（v3.5.2，约 1 MB），双击即用 —— 不需要安装、不需要管理员权限。<br>Windows 首次运行可能提示安全警告，处理办法见仓库 README。</span>
+        <span data-lang="en">A single ~1 MB exe (v3.5.2) — double-click to run. No installer, no admin rights.<br>Windows may warn on first launch; the README covers the fix.</span>
       </p>
     </div>
   </section>
@@ -92,13 +95,13 @@
 
       <div class="card-grid fade-in" style="margin-top:40px;align-items:center">
         <div class="gallery-item" style="max-width:420px;width:100%;justify-self:center">
-          <picture><source srcset="assets/ip-float/diag.webp" type="image/webp"><img src="assets/ip-float/diag.png" alt="ip-float 网络诊断窗口：顶部结论『未发现泄漏』与依据『IPv4 出口 203.0.113.42，IPv6 出口 2001:db8:4c0a:1::42』；下面按隧道 / 出口 / 一致性分三组，每行给出检查项、值、以及判定依据，例如『隧道 已接管 IPv4 + IPv6』『IPv6 出口 与 IPv4 同源』『时区 一致 IP +9 / 本机 +9』『DNS 公共解析器 Cloudflare 1.1.1.1』；底部三个按钮 刷新 / 复制 / 关闭" width="920" height="1182" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/ip-float/diag.webp" type="image/webp"><img src="assets/ip-float/diag.png" alt="ip-float 网络诊断窗口：顶部结论『未发现泄漏』与依据『IPv4 出口 203.0.113.42，IPv6 出口 2001:db8:4c0a:1::42』；下面按隧道 / 出口 / 一致性分三组，每行给出检查项、值、以及判定依据，例如『隧道 已接管 IPv4 + IPv6』『IPv6 出口 与 IPv4 同源』『时区 一致 IP +9 / 本机 +9』『DNS 公共解析器 Cloudflare 1.1.1.1』；底部四个按钮 刷新 / 复制 / 复制脱敏 / 关闭" width="920" height="1182" loading="lazy" decoding="async"></picture>
           <div class="gallery-caption"><span data-lang="cn">网络诊断面板 · 点击放大</span><span data-lang="en">Diagnostics · click to enlarge</span></div>
         </div>
         <div class="card" style="border:none;background:transparent;box-shadow:none;padding:0">
           <h3><span data-lang="cn">先给结论，再给依据</span><span data-lang="en">Verdict First, Then the Evidence</span></h3>
           <p><span data-lang="cn">卡片第三行那五个点只是<b>结论</b>。想知道为什么，右键卡片打开这个面板：顶部一句结论加一行依据，中间按「隧道 / 出口 / 一致性」分三组，每一行下面那行小字就是判定依据——为什么算「已接管」、为什么算「一致」，而不是让你相信一个颜色。</span><span data-lang="en">The five dots on the card are only the <b>verdict</b>. To see why, right-click the card and open this panel: one line of conclusion plus its evidence at the top, then three groups — tunnel, egress, consistency — where the small line under each row is the reasoning itself: why "taken over", why "consistent", instead of asking you to trust a colour.</span></p>
-          <p style="margin-top:12px"><span data-lang="cn">判定全部来自本机路由表和注册表，加上两三次免费探测：<code>--diag</code> 输出的是同一套结论的文本版，能直接贴进 issue 或丢给 CI。</span><span data-lang="en">Every verdict comes from the local routing table and registry plus two or three free probes. <code>--diag</code> prints the same conclusions as text, ready to paste into an issue or hand to CI.</span></p>
+          <p style="margin-top:12px"><span data-lang="cn">判定依据来自本机路由表、网卡、DNS 与代理设置，再加上必要的免费探测：<code>--diag</code> 输出同一套结论的文本版，能直接贴进 issue，或按退出码接入 CI。</span><span data-lang="en">Verdicts draw on the local routing table, adapters, DNS and proxy settings plus only the probes needed; <code>--diag</code> prints the same conclusions as text for issues or exit-code checks in CI.</span></p>
         </div>
       </div>
 
@@ -184,7 +187,7 @@
         </div>
         <div class="card">
           <h3><span data-lang="cn">网络一变就刷新</span><span data-lang="en">Refresh When the Network Changes</span></h3>
-          <p><span data-lang="cn">每 30 秒比对一次网络指纹（所有 UP 网卡的地址、默认路由 next hop、代理和时区），VPN 连上/断开、切 Wi-Fi、睡眠唤醒后自动刷新，不用等满刷新间隔；也可以从右键菜单暂停自动刷新。</span><span data-lang="en">Every 30 seconds it fingerprints the network — addresses of every up adapter, default-route next hop, proxy and timezone — and refreshes automatically after a VPN connect/disconnect, Wi-Fi switch or resume, without waiting for the full interval. Auto-refresh can be paused from the context menu.</span></p>
+          <p><span data-lang="cn">每 30 秒比对一次网络指纹（所有 UP 网卡的地址、默认路由 / 网关、DNS 服务器、代理设置和时区），VPN 连上/断开、切 Wi-Fi、换出口服务器或睡眠唤醒后自动刷新，不用等满刷新间隔；也可以从右键菜单暂停。如果更换出口后地址、网关和 DNS 全都没变，指纹识别不到，可手动「立即刷新」。</span><span data-lang="en">Every 30 seconds it fingerprints the network — addresses of every up adapter, default route / gateway, DNS servers, proxy settings and timezone — and refreshes automatically after a VPN connect/disconnect, Wi-Fi switch, egress-server change or resume, without waiting for the full interval. Auto-refresh can be paused from the context menu. If a server change leaves adapter addresses, gateway and DNS untouched, the fingerprint cannot see it — use Refresh now.</span></p>
         </div>
         <div class="card">
           <h3><span data-lang="cn">第三行：五个状态徽章</span><span data-lang="en">A Third Line: Five Status Badges</span></h3>
@@ -192,11 +195,11 @@
         </div>
         <div class="card">
           <h3><span data-lang="cn">右键「网络诊断…」：给依据，不只给结论</span><span data-lang="en">Right-Click Diagnostics: Evidence, Not Just a Verdict</span></h3>
-          <p><span data-lang="cn">徽章只是结论。想知道为什么，打开诊断窗口：每一行下面都写着判定依据，例如"IPv6 出口 与 IPv4 同源（同为 AS20473）"。它读的是本机路由表和注册表，加上两次免费探测——开销只有一次 geo 请求和一次本地 DNS 查询，不额外花钱，也不需要你手动刷新。</span><span data-lang="en">The badges are only the verdict. Open the diagnostics window to see why: every row carries its own evidence, such as "IPv6 egress shares the IPv4 exit (both AS20473)". Verdicts come from the routing table and the registry plus two free probes — the running cost is one geolocation request and one local DNS query, with no paid API and no manual refresh.</span></p>
+          <p><span data-lang="cn">徽章只是结论。想知道为什么，打开诊断窗口：每一行下面都写着判定依据，例如“IPv6 出口 与 IPv4 同源（同为 AS20473）”。数据与卡片来自同一轮抓取；开启了系统代理 / PAC 时，还会单独探一次 v4 直连，看看不走代理的程序会从哪条路出去。面板可滚动，底部有刷新、复制、复制脱敏和关闭——脱敏与 <code>--diag --redact</code> 是同一套。关键探测失败、无法判断时，桌面端显示灰点「未测」，不会写成通过。</span><span data-lang="en">The badges are only the verdict. Open the diagnostics window to see why: every row carries its own evidence, such as "IPv6 egress shares the IPv4 exit (both AS20473)". The panel uses the same fetch round as the card; when a system proxy or PAC is configured it also probes IPv4 direct, showing where non-proxied programs would egress. The panel scrolls and offers Refresh, Copy, Copy redacted and Close — redaction uses the same code as <code>--diag --redact</code>. When a key probe fails and the verdict is inconclusive, the desktop shows a grey "not measured" dot rather than reporting a pass.</span></p>
         </div>
         <div class="card">
           <h3><span data-lang="cn">只报该报的</span><span data-lang="en">Data Leaves Only When It Must</span></h3>
-          <p><span data-lang="cn">每 N 分钟向 ipinfo.io / ipwho.is 发一次请求，等于把出口 IP 报给第三方。介意就调大间隔，或用 <code>--source</code> 换成自建镜像；公开贴诊断报告前用 <code>--diag --redact</code> 把 IP、网卡和代理地址替换成不可识别的掩码——这些都写在文档里，而不是藏在隐私政策里。</span><span data-lang="en">Every N minutes it queries ipinfo.io or ipwho.is, which means telling a third party your outbound IP. If that bothers you, raise the interval or point <code>--source</code> at your own mirror; before sharing a report publicly, <code>--diag --redact</code> replaces IPs, adapters and proxy addresses with placeholders. All of this is stated in the README rather than buried in a privacy policy.</span></p>
+          <p><span data-lang="cn">每 N 分钟向 ipinfo.io / ipwho.is 发一次请求，等于把出口 IP 报给第三方。介意就调大间隔，或用 <code>--source</code> 换成自建镜像——它会跟随最多 3 次重定向，且不会把 <code>https</code> 降级为明文 <code>http</code>。公开贴诊断报告前用 <code>--diag --redact</code> 把 IP、网卡和代理地址替换成不可识别的掩码；诊断窗口里的「复制脱敏」也是同一套——这些都写在文档里，而不是藏在隐私政策里。</span><span data-lang="en">Every N minutes it queries ipinfo.io or ipwho.is, which means telling a third party your outbound IP. If that bothers you, raise the interval or point <code>--source</code> at your own mirror — it follows up to three redirects and never downgrades <code>https</code> to plain <code>http</code>. Before sharing a report publicly, <code>--diag --redact</code> replaces IPs, adapters and proxy addresses with placeholders; the diagnostics window's Copy redacted button uses the same redaction. All of this is stated in the README rather than buried in a privacy policy.</span></p>
         </div>
       </div>
     </div>
@@ -211,6 +214,10 @@
         <span data-lang="cn">网络请求失败时，卡片不会变成一个空白框：它保留上一次的结果、把状态点变橙，并在卡片上写明原因。WinHTTP 错误码和 HTTP 状态码都翻成了中文，并附上可操作的建议。</span>
         <span data-lang="en">When a request fails the card does not turn into a blank box: it keeps the previous result, turns the status dot amber, and states the reason on the card. Both WinHTTP error codes and HTTP status codes are translated into plain language with actionable advice.</span>
       </p>
+      <p class="fade-in" style="max-width:780px;margin:20px auto 0;color:var(--text);font-size:0.95rem;line-height:1.9;text-align:center">
+        <span data-lang="cn"><strong>探测失败不等于发现泄漏。</strong>本机网络事实采集失败或关键探测拿不到结果时，结论是「无法判断」：卡片圆点变灰、托盘提示「未测」，既不给假绿，也不把网络抽风算成真问题。从 v3.5.2 起，<code>--diag</code> 的文本与 JSON 在这种情况把 <code>verdict</code> 写成 <code>UNK</code>（<code>inconclusive</code> 仍为 <code>true</code>）。配合 <code>--fail-on</code>，退出码 <code>2</code> 表示命中 WARN/BAD，<code>3</code> 表示结论无从判断。</span>
+        <span data-lang="en"><strong>A failed probe is not a leak finding.</strong> When local network facts cannot be collected or a key probe returns no result, the verdict is inconclusive: the card dot turns grey and the tray says not measured — never a false green, and never treating a flaky network as a real problem. Starting with v3.5.2, <code>--diag</code> writes <code>UNK</code> as the text and JSON <code>verdict</code> in that case (<code>inconclusive</code> remains <code>true</code>). With <code>--fail-on</code>, exit code <code>2</code> means a WARN/BAD finding was hit, while <code>3</code> means the result is inconclusive.</span>
+      </p>
       <div class="table-wrapper fade-in" style="margin-top:28px">
         <table class="perf-table">
           <caption><span data-lang="cn">卡片上的失败提示（节选）——括号里是程序给出的建议，不是原始错误码</span><span data-lang="en">Failure messages shown on the card (excerpt) — the parenthetical advice is produced by the app, not the raw error</span></caption>
@@ -223,7 +230,15 @@
           <tbody>
             <tr>
               <td><code>12185</code></td>
-              <td><span data-lang="cn">证书用途不匹配（常见于代理 / 中间人拦截）</span><span data-lang="en">Certificate purpose mismatch — common with proxies or TLS interception</span></td>
+              <td><span data-lang="cn">客户端证书缺少私钥（常见于受限账户或代理）</span><span data-lang="en">Client certificate has no private key — common with restricted accounts or proxies</span></td>
+            </tr>
+            <tr>
+              <td><code>12179</code></td>
+              <td><span data-lang="cn">证书用途不匹配</span><span data-lang="en">Certificate purpose mismatch</span></td>
+            </tr>
+            <tr>
+              <td><code>12038</code></td>
+              <td><span data-lang="cn">证书域名不匹配</span><span data-lang="en">Certificate hostname mismatch</span></td>
             </tr>
             <tr>
               <td><code>12029</code></td>
@@ -253,28 +268,30 @@
       <h2 class="section-title fade-in" style="text-align:center"><span data-lang="cn">30 秒自检</span><span data-lang="en">Verify It in 30 Seconds</span></h2>
       <p class="section-subtitle fade-in" style="text-align:center"><span data-lang="cn">没法在线试玩，但你可以不联网、不安装地先确认渲染是好的</span><span data-lang="en">You cannot try it online, but you can confirm the rendering offline without installing anything</span></p>
       <p class="fade-in" style="max-width:760px;margin:24px auto 0;color:var(--text-dim);font-size:0.95rem;line-height:1.9;text-align:center">
-        <span data-lang="cn">这是这个项目里我最满意的一个设计：exe 自带四种自检模式——<code>--render</code> 直接把卡片画进 PNG（不依赖桌面、壁纸或屏幕 DPI），<code>--diag</code> 输出一份出口体检报告，<code>--shot</code> 抓真实卡片窗口，<code>--shot-dlg</code> 抓设置窗口。渲染和抓图不联网；<code>--diag</code> 需要网络，但加上 <code>--redact</code> 就能安全贴出。</span>
-        <span data-lang="en">This is the part of the project I am happiest with: four self-check modes — <code>--render</code> draws the card straight into a PNG (independent of the desktop, wallpaper or screen DPI), <code>--diag</code> writes an egress health report, <code>--shot</code> captures the real card window, and <code>--shot-dlg</code> captures the settings dialog. Rendering and screenshots are offline; <code>--diag</code> needs the network, but <code>--redact</code> makes its output safe to share.</span>
+        <span data-lang="cn">这是这个项目里我最满意的一个设计：exe 自带五种自检模式——<code>--render</code> 直接把卡片画进 PNG（不依赖桌面、壁纸或屏幕 DPI），<code>--render-dlg</code> 用演示数据离屏渲染诊断面板，<code>--diag</code> 输出一份出口体检报告，<code>--shot</code> 抓真实卡片窗口，<code>--shot-dlg</code> 抓设置窗口。渲染和抓图不联网；<code>--diag</code> 需要网络，会读取配置（数据源、期望出口、忽略时区）但从不写回；加上 <code>--redact</code> 就能脱敏后安全贴出。</span>
+        <span data-lang="en">This is the part of the project I am happiest with: five self-check modes — <code>--render</code> draws the card straight into a PNG (independent of the desktop, wallpaper or screen DPI), <code>--render-dlg</code> renders the diagnostics panel off-screen with demo data, <code>--diag</code> writes an egress health report, <code>--shot</code> captures the real card window, and <code>--shot-dlg</code> captures the settings dialog. Rendering and screenshots are offline; <code>--diag</code> needs the network, reads configuration (data source, expected exit, ignore-timezone) without ever writing it back, and accepts <code>--redact</code> so its output is safe to share.</span>
       </p>
       <div class="fade-in" data-lang="cn" style="max-width:720px;margin:28px auto 0">
         <pre style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;line-height:1.95;color:var(--text);margin:0"><code>ip-float.exe --render out.png             # 离屏渲染卡片（透明圆角，2x）
+ip-float.exe --render-dlg out.png --render-scale 2  # 离屏渲染诊断面板（演示数据）
 ip-float.exe --diag report.txt            # 出口体检报告（.txt + .json，不建窗口）
 ip-float.exe --diag report.txt --redact   # 脱敏报告（IP / 网卡 / 代理地址）
-ip-float.exe --diag report.txt --fail-on warn  # WARN/BAD 退出码 2（CI 用）
+ip-float.exe --diag report.txt --fail-on warn  # 判定命中退出码 2，无法判断退出码 3（CI 用）
 ip-float.exe --demo --shot out.png        # 屏幕抓卡片（演示数据）
 ip-float.exe --demo --shot-dlg dlg.png    # 拍设置窗口</code></pre>
       </div>
       <div class="fade-in" data-lang="en" style="max-width:720px;margin:28px auto 0">
         <pre style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;line-height:1.95;color:var(--text);margin:0"><code>ip-float.exe --render out.png             # off-screen card render (transparent, 2x)
+ip-float.exe --render-dlg out.png --render-scale 2  # off-screen diagnostics panel (demo data)
 ip-float.exe --diag report.txt            # egress health report (.txt + .json, no window)
 ip-float.exe --diag report.txt --redact   # redacted report (IPs / adapters / proxy)
-ip-float.exe --diag report.txt --fail-on warn  # exit code 2 on WARN/BAD (CI)
+ip-float.exe --diag report.txt --fail-on warn  # exit 2 on a finding, 3 if inconclusive (CI)
 ip-float.exe --demo --shot out.png        # capture the card on screen (demo data)
 ip-float.exe --demo --shot-dlg dlg.png    # capture the settings dialog</code></pre>
       </div>
       <p class="fade-in" style="margin-top:20px;text-align:center;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-dim)">
-        <span data-lang="cn"><code>--render</code> / <code>--shot*</code> 不联网、不受单实例限制；<code>--diag</code> 只做出站探测。<code>--render</code> 还会额外写一个 <code>.json</code>（尺寸/缩放/圆角/配色），并可用 <code>--ini</code> 指定独立配置、不碰真实设置。因为是 -mwindows 构建没有控制台，每张图都会在同名位置写一个 <code>.log</code> 报告成功与否。</span>
-        <span data-lang="en"><code>--render</code> / <code>--shot*</code> stay offline and bypass the single-instance check; <code>--diag</code> performs outbound probes only. <code>--render</code> also writes a <code>.json</code> sidecar (size, scale, corner radius, colours) and accepts <code>--ini</code> to use a separate configuration without touching your real settings. Because this is an -mwindows build with no console, every image gets a same-named <code>.log</code> reporting success or failure.</span>
+        <span data-lang="cn"><code>--render*</code> / <code>--shot*</code> 不联网、不受单实例限制；<code>--diag</code> 只做出站探测、不修改配置。<code>--render</code> 还会额外写一个 <code>.json</code>（尺寸/缩放/圆角/配色），并可用 <code>--ini</code> 指定独立配置、不碰真实设置。因为是 -mwindows 构建没有控制台，每张图都会在同名位置写一个 <code>.log</code> 报告成功与否。</span>
+        <span data-lang="en"><code>--render*</code> / <code>--shot*</code> stay offline and bypass the single-instance check; <code>--diag</code> performs outbound probes only and never modifies configuration. <code>--render</code> also writes a <code>.json</code> sidecar (size, scale, corner radius, colours) and accepts <code>--ini</code> to use a separate configuration without touching your real settings. Because this is an -mwindows build with no console, every image gets a same-named <code>.log</code> reporting success or failure.</span>
       </p>
     </div>
   </section>
@@ -283,7 +300,7 @@ ip-float.exe --demo --shot-dlg dlg.png    # capture the settings dialog</code></
   <section class="section section-alt">
     <div class="container">
       <h2 class="section-title fade-in" style="text-align:center"><span data-lang="cn">架构</span><span data-lang="en">Architecture</span></h2>
-      <p class="section-subtitle fade-in" style="text-align:center"><span data-lang="cn">一次刷新要走过的四步；代码按职责拆成 15 个模块，纯逻辑可脱离窗口单测</span><span data-lang="en">Four steps per refresh, split into 15 modules by responsibility — the pure logic is unit-testable without a window</span></p>
+      <p class="section-subtitle fade-in" style="text-align:center"><span data-lang="cn">一次刷新要走过的四步；代码按职责拆成 15 个模块，配五套可脱离窗口运行的纯逻辑单测</span><span data-lang="en">Four steps per refresh, split into 15 modules by responsibility and covered by five logic test suites that run without a window</span></p>
       <div class="arch-flow fade-in">
         <div class="arch-step">
           <div class="step-num">1</div>
@@ -424,6 +441,8 @@ ip-float.exe --demo --shot-dlg dlg.png    # capture the settings dialog</code></
       </p>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <div class="container">
