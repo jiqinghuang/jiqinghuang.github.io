@@ -2,7 +2,7 @@
 
 JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 
-> 最后更新: 2026-12-15
+> 最后更新: 2026-12-18
 
 ## 页面结构
 
@@ -14,7 +14,7 @@ JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
   - 纸牌接龙（零依赖 Win95 Klondike 复刻，完整牌局求解器判定可胜 / 死局 / 暂不确定，玩家视角提示，340 条自动化测试）
   - 前端之路：HTML / CSS 教程（离线优先中文前端教程，含实时练习场、无障碍指南和综合项目）
   - 数独逐步解（零依赖数独教学求解器，默认批量讲清中文推理并支持逐格展开（一键切一步一格），求解跑在 Web Worker 上不卡界面，185 条自动化测试）
-  - 出口 IP 桌面悬浮窗（v3.4.0，约 1 MB 单文件 Win32 桌面卡片，三行显示出口 IP / 归属地 / ASN 与五个状态徽章；网络变化 30 秒内自动刷新，零运行时依赖）
+  - 出口 IP 桌面悬浮窗（v3.5.2，约 1 MB 单文件 Win32 桌面卡片，三行显示出口 IP / 归属地 / ASN 与五个状态徽章；网络变化 30 秒内自动刷新，零运行时依赖；诊断覆盖 v4 直连与代理场景，无法判断时如实标记而不报假绿）
   - 经典扫雷复刻（零依赖 Win95 扫雷，规则/手势/终局图块对照原版，纯 CSS + 内联 SVG，2631 条自动化测试）
 - **投资专栏** — 交易相关文章
   - [你交易，有人在数钱](https://jiqinghuang.github.io/article-trading-fees.html) — 手续费复利反噬与机器学习正则化类比
@@ -29,6 +29,8 @@ JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 - **中英双语**：所有页面支持中英文切换
 - **响应式 + 终端风格**：JetBrains Mono + 命令提示符风首页
 - **自托管字体**：JetBrains Mono woff2（`assets/fonts/`），不依赖 Google Fonts
+- **数学公式自托管**：保证金模型页使用随站点发布的 MathJax 3.2.2（`assets/vendor/mathjax/tex-svg.js`，Apache-2.0，许可证同目录），公式渲染与字体不再请求第三方 CDN
+- **无障碍**：全站跳过导航链接、`<main>` 地标、当前栏目状态、键盘可达的弹层焦点管理；深色模式的实心按钮和引文使用独立的高对比色板
 - **RSS 订阅**：`feed.xml`（投资专栏，5 篇文章）
 - **社交分享图**：`assets/og-image.png`（1200×630）
 - **文章公共样式**：`css/article.css`
@@ -60,9 +62,10 @@ python ../margin_model/sync_to_website.py
 = 求解器 96 + UI 接线 89，以该仓库 `npm test` 的实际输出为准。
 
 `project-ip-float.html` 同样不在此列：它没有随数据刷新的图表，截图为**手动**生成 —— 卡片用
-`ip-float.exe --render card.png --render-scale 2` 离屏渲染（自带透明圆角，不受桌面/DPI 影响），
-设置窗口用 `--demo --shot-dlg settings.png` 抓屏，两次都传 `--ini` 使用独立配置。界面改动后
-需要重新生成，页面上的功能描述也应随之核对。
+`ip-float.exe --render card.png --render-scale 2`、诊断面板用 `--render-dlg diag.png --render-scale 2`
+离屏渲染（自带透明圆角、使用演示数据、不联网，不受桌面/DPI 影响）；设置窗口用
+`--demo --shot-dlg settings.png` 抓屏，以上都传 `--ini` 使用独立配置。2026-12-18 的卡片与诊断面板图
+由 ip-float v3.5.2 重新生成；界面改动后需要重新生成，页面上的功能描述也应随 Release Notes 核对。
 
 `project-minesweeper.html` 也不在此列：统计数字（2631 条测试 = 引擎 2489 + UI 142）为**手写**，
 需随 [minesweeper](https://github.com/jiqinghuang/minesweeper) 仓库人工同步，以该仓库 `npm test`
@@ -72,6 +75,18 @@ python ../margin_model/sync_to_website.py
 布局 14，需随 [solitaire](https://github.com/jiqinghuang/solitaire) 仓库人工同步，以该仓库 `npm test`
 的实际输出为准。
 
+## 本地校验
+
+改完页面或样式后运行（只需要 Node.js，无第三方依赖）：
+
+```bash
+node scripts/verify-site.mjs
+```
+
+脚本会检查：17 个页面的标题/描述/Open Graph、规范链接、`<main>`/跳过导航/可见的 `aria-current`、唯一 ID 与页内锚点、站内链接和图片是否存在、图表 alt 是否具有描述、文章 JSON-LD 与发布日期是否同步、中英文免责声明/研究用途声明的落位、表单与弹层的无障碍名称，以及浅色/深色主题中 21 组文字/背景配色的 WCAG AA 4.5:1 对比度。它还固定校验本地 MathJax 的 SHA-256、许可证与零第三方运行时资源，以及 README/ip-float 页面是否还残留旧版本或错误的错误码说明。
+
+2026-12-18 的额外浏览器回归（1280×900 与 390×844、中英文、明暗主题）覆盖 17 个页面，实测跳过链接、联系表单的错误/成功状态与焦点循环、图表放大弹层的 Esc/Tab 行为、语言切换、本地 MathJax 渲染以及实际渲染后的颜色对比度。
+
 ## 相关项目
 
 - **[量化交易策略系统](https://github.com/jiqinghuang/trading_strategy)** — 10 种趋势跟踪策略回测框架
@@ -79,5 +94,5 @@ python ../margin_model/sync_to_website.py
 - **[纸牌接龙](https://github.com/jiqinghuang/solitaire)** — 零依赖 Win95 Klondike 复刻，内置可胜 / 死局 / 暂不确定三态求解器、玩家视角提示与 Web Worker 后台分析；[在线试玩](https://jiqinghuang.github.io/solitaire/)
 - **[前端之路：HTML / CSS 教程](https://github.com/jiqinghuang/html-and-css-tutorial)** — 离线优先中文前端教程；[在线教程](https://jiqinghuang.github.io/html-and-css-tutorial/)
 - **[数独逐步解](https://github.com/jiqinghuang/sudoku)** — 每步讲得出理由的教学型数独求解器，Web Worker 后台求解；[在线试玩](https://jiqinghuang.github.io/sudoku/)
-- **[出口 IP 桌面悬浮窗](https://github.com/jiqinghuang/ip-float)** — v3.4.0，约 1 MB 单文件 Win32 桌面卡片，三行显示出口 IP / 归属地 / ASN 与五个状态徽章；网络变化 30 秒内自动刷新，支持期望出口与脱敏诊断；[下载 exe](https://github.com/jiqinghuang/ip-float/releases/latest)
+- **[出口 IP 桌面悬浮窗](https://github.com/jiqinghuang/ip-float)** — v3.5.2，约 1 MB 单文件 Win32 桌面卡片，三行显示出口 IP / 归属地 / ASN 与五个状态徽章；网络变化 30 秒内自动刷新，支持期望出口、v4 直连检测与脱敏诊断；`--diag` 在无法判断时报告 `UNK` 并以退出码 3 区分于真实告警；[下载 exe](https://github.com/jiqinghuang/ip-float/releases/latest)
 - **[经典扫雷复刻](https://github.com/jiqinghuang/minesweeper)** — 零依赖 Win95 扫雷复刻，引擎/UI 分离 + 双套测试 + CI 闭环；[在线试玩](https://jiqinghuang.github.io/minesweeper/)
