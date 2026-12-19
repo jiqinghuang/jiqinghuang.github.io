@@ -1298,6 +1298,71 @@ body.lang-cn .card[data-lang="cn"] { display: block; }
 .content-note p { margin: 0; }
 .section-alt .content-note { background: var(--bg-card); }
 
+/* Quant robustness evidence: generated from trading_strategy/results/robustness.json. */
+.robustness-block {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-soft);
+}
+.robustness-block .section-subtitle { margin-bottom: 0; }
+.robustness-findings { margin-top: 28px; }
+.robustness-findings .card { padding: 22px; }
+.robustness-findings .card h3 { color: var(--green); font-size: 0.86rem; line-height: 1.6; }
+.robustness-findings .card p { color: var(--text); font-size: 0.86rem; line-height: 1.85; }
+.robustness-findings .card p + p { margin-top: 10px; }
+.robustness-intro {
+  max-width: 820px;
+  margin: 24px auto 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.robustness-method {
+  margin-top: 14px;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+.robustness-subhead {
+  margin: 32px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  line-height: 1.7;
+}
+.robustness-block .table-wrapper { margin-top: 14px; }
+.robustness-details {
+  margin-top: 28px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+}
+.robustness-details summary {
+  padding: 14px 18px;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+}
+.robustness-details summary:hover { color: var(--teal); }
+.robustness-details[open] summary { border-bottom: 1px solid var(--border-soft); }
+.robustness-details .table-wrapper { margin: 0; border: 0; box-shadow: none; }
+.robustness-details .table-wrapper + .table-wrapper { border-top: 1px solid var(--border-soft); border-radius: 0; }
+.robustness-details .perf-table caption { padding: 12px 14px; }
+.robustness-details .perf-table tbody th:first-child,
+.robustness-details .perf-table tbody td:first-child { background: var(--bg-alt); }
+.robustness-details .perf-table thead th:first-child { background: var(--bg-elevated); }
+.robustness-foot {
+  margin-top: 18px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+.robustness-foot code { font-family: var(--font-mono); font-size: 0.76rem; }
+
 /* ===== HOME / ABOUT / FEED / CONTACT HELPERS ===== */
 .home-section-head {
   display: flex;

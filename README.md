@@ -2,14 +2,14 @@
 
 JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 
-> 最后更新: 2026-12-18
+> 最后更新: 2026-12-19
 
 ## 页面结构
 
 - **首页** — 个人简介与导航入口
 - **关于我** — 简历、技能、工作经历、教育背景
 - **项目** — 项目卡片索引页，链接到各项目详情
-  - 量化交易策略系统（10 种趋势跟踪策略回测）
+  - 量化交易策略系统（10 种趋势跟踪策略回测；含买入持有基准、0–50 bps 成本压力、分年度稳定性与年度 walk-forward 稳健性验证）
   - 保证金模型（黄金 & 白银 Wind 期货指数 VaR）
   - 纸牌接龙（零依赖 Win95 Klondike 复刻，完整牌局求解器判定可胜 / 死局 / 暂不确定，玩家视角提示，340 条自动化测试）
   - 前端之路：HTML / CSS 教程（离线优先中文前端教程，含实时练习场、无障碍指南和综合项目）
@@ -31,6 +31,7 @@ JQ 的个人网站 — [jiqinghuang.github.io](https://jiqinghuang.github.io/)
 - **自托管字体**：JetBrains Mono woff2（`assets/fonts/`），不依赖 Google Fonts
 - **数学公式自托管**：保证金模型页使用随站点发布的 MathJax 3.2.2（`assets/vendor/mathjax/tex-svg.js`，Apache-2.0，许可证同目录），公式渲染与字体不再请求第三方 CDN
 - **无障碍**：全站跳过导航链接、`<main>` 地标、当前栏目状态、键盘可达的弹层焦点管理；深色模式的实心按钮和引文使用独立的高对比色板
+- **量化研究透明披露**：项目页除原始业绩表外，还展示同区间买入持有基准、交易成本压力、年度稳定性与仅用过去三年数据的年度 walk-forward；明确区分全样本固定参数、事后参照与准样本外结果
 - **RSS 订阅**：`feed.xml`（投资专栏，5 篇文章）
 - **社交分享图**：`assets/og-image.png`（1200×630）
 - **文章公共样式**：`css/article.css`
@@ -56,6 +57,7 @@ python ../margin_model/sync_to_website.py
 - 数据源为 Wind 商品期货指数 parquet，由 `trading_strategy/excel_to_parquet.py` 增量更新
 - **发布口径**：策略收益为扣除单边 3bps 交易成本的净值（表格 caption 已标注）；
   绩效表 9 列（含年化波动率、Sharpe），统计卡数值由同步脚本自动计算
+- **稳健性段落**：由 `trading_strategy/robustness.py` 生成的 `results/robustness.json` 提供，当前在站点 HTML 中静态同步；`verify-site.mjs` 在相邻仓库报告存在时会逐项核对页面数字与该 JSON，发现漂移即失败。行情或策略刷新后须重跑 `python robustness.py` 并同步该块（尚未并入 `update_local_website.py` 的自动写入）
 
 `project-sudoku.html` 不在此列：它的统计数字（技巧数、测试数等）为**手写**，需随
 [sudoku](https://github.com/jiqinghuang/sudoku) 仓库人工同步。当前 185 条自动化测试
@@ -75,6 +77,11 @@ python ../margin_model/sync_to_website.py
 布局 14，需随 [solitaire](https://github.com/jiqinghuang/solitaire) 仓库人工同步，以该仓库 `npm test`
 的实际输出为准。
 
+2026-12-19 口径复核：实际运行了三套仓库已提交的测试产物，sudoku `96 + 89 = 185`、solitaire
+`163 + 142 + 21 + 14 = 340`、minesweeper `2489 + 142 = 2631`，全部通过，站点与 README 中的测试数均准确。
+同日核对 `trading_strategy/results/strategy_results.xlsx` 与由它生成的业绩表逐项一致；手续费文章里旧的
+`142% / 5年` 已更新为当前可复现的 `137.96%`、`2020-01-02` 至 `2026-10-16`，并标注文章更新日期。
+
 ## 本地校验
 
 改完页面或样式后运行（只需要 Node.js，无第三方依赖）：
@@ -83,9 +90,9 @@ python ../margin_model/sync_to_website.py
 node scripts/verify-site.mjs
 ```
 
-脚本会检查：17 个页面的标题/描述/Open Graph、规范链接、`<main>`/跳过导航/可见的 `aria-current`、唯一 ID 与页内锚点、站内链接和图片是否存在、图表 alt 是否具有描述、文章 JSON-LD 与发布日期是否同步、中英文免责声明/研究用途声明的落位、表单与弹层的无障碍名称，以及浅色/深色主题中 21 组文字/背景配色的 WCAG AA 4.5:1 对比度。它还固定校验本地 MathJax 的 SHA-256、许可证与零第三方运行时资源，以及 README/ip-float 页面是否还残留旧版本或错误的错误码说明。
+脚本会检查：17 个页面的标题/描述/Open Graph、规范链接、`<main>`/跳过导航/可见的 `aria-current`、唯一 ID 与页内锚点、站内链接和图片是否存在、图表 alt 是否具有描述、文章 JSON-LD 与发布日期是否同步、中英文免责声明/研究用途声明的落位、表单与弹层的无障碍名称，以及浅色/深色主题中 21 组文字/背景配色的 WCAG AA 4.5:1 对比度。它还固定校验本地 MathJax 的 SHA-256、许可证与零第三方运行时资源，以及 README/ip-float 页面是否还残留旧版本或错误的错误码说明。若相邻 `../trading_strategy/results/robustness.json` 存在，还会逐项核对量化页的基准、成本压力、分年度与 walk-forward 数字及数据截止日期。
 
-2026-12-18 的额外浏览器回归（1280×900 与 390×844、中英文、明暗主题）覆盖 17 个页面，实测跳过链接、联系表单的错误/成功状态与焦点循环、图表放大弹层的 Esc/Tab 行为、语言切换、本地 MathJax 渲染以及实际渲染后的颜色对比度。
+2026-12-19 的额外浏览器回归（1280×900 与 390×844、中英文、明暗主题）覆盖 17 个页面，实测跳过链接、联系表单的错误/成功状态与焦点循环、图表放大弹层的 Esc/Tab 行为、语言切换、本地 MathJax 渲染、实际渲染后的颜色对比度，以及新增稳健性段落的明暗主题、可展开年度表和移动端容器内横向滚动。
 
 ## 相关项目
 

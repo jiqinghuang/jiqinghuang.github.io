@@ -173,6 +173,30 @@ for (const file of pages) {
   if (file === 'investment.html') check(/<aside class="content-note" role="note"[\s\S]*?免责声明[\s\S]*?Disclaimer:[\s\S]*?<\/aside>/.test(html), tag('journal index needs bilingual disclaimer'));
 }
 
+// Cross-repository guard: when the adjacent research checkout and generated report exist,
+// every displayed validation figure must still match that report.
+const robustnessPath = path.resolve(ROOT, '..', 'trading_strategy', 'results', 'robustness.json');
+if (fs.existsSync(robustnessPath)) {
+  const rr = JSON.parse(fs.readFileSync(robustnessPath, 'utf8'));
+  const quant = read('project-quant-trading.html');
+  const pct = (x, digits = 2, signed = true) => `${signed && x > 0 ? '+' : ''}${(x * 100).toFixed(digits)}%`;
+  const expected = new Set();
+  const addMetric = m => {
+    expected.add(pct(m.cumulative_return)); expected.add(pct(m.annualized_return));
+    expected.add(pct(m.annualized_volatility, 2, false)); expected.add(m.sharpe_ratio.toFixed(2));
+    expected.add(pct(m.max_drawdown));
+  };
+  [rr.benchmark_buy_and_hold, rr.equal_weight_10, rr.fixed_strategies.TMA_10_30_90, rr.walk_forward.overall,
+   rr.walk_forward.benchmark_buy_and_hold_same_window, rr.walk_forward.equal_weight_10_same_window,
+   rr.walk_forward.fixed_strategies_same_window.TMA_10_30_90].forEach(addMetric);
+  for (const scenario of Object.values(rr.cost_sensitivity.cumulative_return_by_strategy)) for (const value of Object.values(scenario)) expected.add(pct(value));
+  for (const fold of rr.walk_forward.folds) { expected.add(fold.training_score.toFixed(2)); expected.add(pct(fold.realized_return)); expected.add(pct(fold.realized_max_drawdown)); }
+  const missing = [...expected].filter(s => !quant.includes(s));
+  check(quant.includes('id="robustness"') && missing.length === 0, 'project-quant-trading.html validation figures drifted from ../trading_strategy/results/robustness.json: missing ' + missing.join(', '));
+  check(rr.data.end === '2026-10-16' && quant.includes(`数据截至 ${rr.data.end}`) && quant.includes(`through ${rr.data.end}`), 'quant as-of date differs from robustness report');
+  check(!/没有展示样本外验证|does not currently report out-of-sample/.test(quant), 'quant disclaimer still claims validation is absent');
+}
+
 // ---------- Shared assets ----------
 for (const m of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
   const raw = m[1];
@@ -223,3 +247,4 @@ if (errors.length) {
 console.log(`OK — ${checks} static checks passed across ${pages.length} pages.`);
 console.log(`  JSON-LD: ${visibleJsonLd.length} pages | articles: ${articles.length} | theme pairs: ${textPairs.length} × light/dark >= 4.5:1`);
 console.log(`  MathJax 3.2.2 pinned locally (sha256 d4295dc3…), Apache-2.0 license present; no third-party runtime resources.`);
+if (exists('../trading_strategy/results/robustness.json')) console.log('  Quant validation figures match the adjacent generated robustness.json snapshot.');
