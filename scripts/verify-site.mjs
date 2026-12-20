@@ -217,6 +217,18 @@ check(!/fetch\(|XMLHttpRequest|WebSocket\(|sendBeacon|import\s*\(/.test(js), 'js
 check(!/\beval\(|new Function\(/.test(js), 'js/main.js should not use dynamic code evaluation');
 check(/aria-label="答案 \/ Answer"/.test(js) && /aria-label="提交答案 \/ Submit answer"/.test(js), 'Contact gate controls need accessible names');
 check(/role="status"/.test(js) && /aria-invalid/.test(js), 'Contact gate feedback needs a live status region and invalid state');
+check(!/cg-hint|aria-describedby="cg-hint"/.test(js) && !/cg-hint/.test(css), 'Contact gate must not ship a hint that gives the answer away');
+check(!/jiqing\.huang90|gmail\.com/.test(js), 'Contact address must not be hard-coded as plain text in main.js');
+// Execute the shipped pure predicate (not a copy) against a truth table.
+const gateBody = (js.match(/\/\/ CONTACT_GATE_CHECK_START[^\n]*\n([\s\S]*?)\n\s*\/\/ CONTACT_GATE_CHECK_END/) || [])[1];
+check(!!gateBody, 'Contact gate answer checker block not found in js/main.js');
+if (gateBody) {
+  const isContactAnswer = new Function(`${gateBody}; return isContactAnswer;`)();
+  for (const accepted of ['π', 'pi', 'PI', '\\pi', ' Pi ', '3.14', '3.142', '3.1416', '3.14159', '3.141592653589793', ' 3.14 ', '３．１４', '𝜋'])
+    check(isContactAnswer(accepted), `Contact gate should accept ${JSON.stringify(accepted)}`);
+  for (const rejected of ['', '   ', '3', '3.1', '3.13', '3.15', '3.14159abc', 'pi2', 'pie', 'p', '22/7', '-3.14', '3.14159...', '3,14159', '√π', 'pi^0.5', '1.77245', 'Infinity', 'NaN'])
+    check(!isContactAnswer(rejected), `Contact gate should reject ${JSON.stringify(rejected)}`);
+}
 
 // Pinned local MathJax only: no CDN fallback, license travels with binary, hash matches reviewed 3.2.2 bundle.
 const mj = path.join('assets', 'vendor', 'mathjax');

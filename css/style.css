@@ -1385,12 +1385,6 @@ body.lang-cn .card[data-lang="cn"] { display: block; }
 .home-card .tech-tag { font-size: 0.72rem; }
 .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .feed-link { text-align: right; margin: -12px 0 16px; font-family: var(--font-mono); font-size: 0.76rem; }
-.cg-hint {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  margin-top: 10px;
-}
 @media (max-width: 600px) {
   .home-section-head { flex-direction: column; gap: 4px; }
 }

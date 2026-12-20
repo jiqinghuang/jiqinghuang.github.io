@@ -1,6 +1,20 @@
 // Tell CSS that JS is available (fade-in takes opacity:0 only under html.js)
 document.documentElement.classList.add('js');
 
+// CONTACT_GATE_CHECK_START — pure answer checking, table-tested by scripts/verify-site.mjs
+// Accept the exact symbolic value in common spellings, or any decimal that rounds to it at 2 d.p.
+const CONTACT_GATE_TOLERANCE = 0.005;
+const normalizeContactAnswer = raw => String(raw).normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+  .replace(/π/g, 'pi').replace(/\\pi/g, 'pi');
+const isContactAnswer = raw => {
+  const v = normalizeContactAnswer(raw);
+  if (v === 'pi') return true;
+  // Strict decimal only: reject trailing junk such as '3.14159abc'.
+  if (!/^[0-9]*\.?[0-9]+$/.test(v)) return false;
+  return Math.abs(parseFloat(v) - Math.PI) <= CONTACT_GATE_TOLERANCE;
+};
+// CONTACT_GATE_CHECK_END
+
 // ===== i18n Language Engine =====
 const I18N = {
   _safeGet(key) {
@@ -235,10 +249,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="cg-eq">=&nbsp;?</span>
           </div>
           <div class="cg-row">
-            <input type="text" class="cg-input" placeholder="?" autocomplete="off" aria-label="答案 / Answer" aria-describedby="cg-hint">
+            <input type="text" class="cg-input" placeholder="?" autocomplete="off" aria-label="答案 / Answer">
             <button type="button" class="cg-go" aria-label="提交答案 / Submit answer">&rarr;</button>
           </div>
-          <p class="cg-hint" id="cg-hint"><span data-lang="cn">输入 π 或数值，例如 3.1416</span><span data-lang="en">Type π or a number, e.g. 3.1416</span></p>
           <div class="cg-result" role="status" aria-live="polite" hidden></div>
         </div>
       </div>`;
@@ -251,7 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = overlay.querySelector('.cg-row');
     const formula = overlay.querySelector('.cg-formula');
     const eyebrow = overlay.querySelector('.cg-eyebrow');
-    const hint = overlay.querySelector('.cg-hint');
 
     const open = () => { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => input.focus(), 50); };
     const close = () => { overlay.classList.remove('open'); document.body.style.overflow = ''; if (document.contains(openBtn)) openBtn.focus(); };
@@ -278,11 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const normalize = s => s.toLowerCase().replace(/\s+/g, '')
-      .replace(/√/g, 'sqrt').replace(/π/g, 'pi')
-      .replace(/\*\*/g, '^').replace(/\(1\/2\)/g, '^0.5').replace(/\^\(1\/2\)/g, '^0.5');
-    const accept = ['pi', '3.14159', '3.1416'];
-
     // Build contact links only after a correct answer, from char codes,
     // so the address never appears in HTML source.
     const fromCodes = codes => String.fromCharCode.apply(null, codes);
@@ -308,16 +315,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const check = () => {
-      const v = normalize(input.value);
-      // 严格数字：必须是纯数字串，避免 parseFloat('3.14159abc') 误放行。
-      const num = /^[0-9]*\.?[0-9]+$/.test(v) ? parseFloat(v) : NaN;
-      const ok = accept.includes(v) || (!isNaN(num) && Math.abs(num - Math.PI) < 0.001);
+      const ok = isContactAnswer(input.value);
       if (ok) {
         input.removeAttribute('aria-invalid');
         formula.classList.add('cg-solved');
         row.hidden = true;
         eyebrow.hidden = true;
-        hint.hidden = true;
         const mail = reveal();
         result.hidden = false;
         // 输入框随验证成功隐藏：把焦点交给刚显示出来的邮箱链接。
